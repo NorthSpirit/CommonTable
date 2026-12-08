@@ -60,7 +60,18 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	setSessionCookie(w, strconv.Itoa(int(restaurant.ID)))
+	// The cookie used to be just the restaurant's number, which anybody could type in by hand
+	// Now it's a signed token with a "terminal" role, so it can't be forged or used anywhere else
+	token, err := h.authService.IssueEmployeeTokenWithTTL(
+		repository.Employee{RestaurantID: restaurant.ID, Name: restaurant.Name, Role: "terminal"},
+		12*time.Hour,
+	)
+	if err != nil {
+		http.Error(w, "failed to issue session", http.StatusInternalServerError)
+		return
+	}
+
+	setSessionCookie(w, token)
 	http.Redirect(w, r, "/terminal", http.StatusFound)
 }
 
@@ -146,6 +157,13 @@ func (h *Handler) Simulate(w http.ResponseWriter, r *http.Request) {
 	orderID, err := strconv.Atoi(chi.URLParam(r, "orderID"))
 	if err != nil {
 		http.Error(w, "invalid order id", http.StatusBadRequest)
+		return
+	}
+
+	// A terminal can only pay for orders of its own restaurant
+	order, err := h.foodOrderService.GetFoodOrder(r.Context(), int32(orderID))
+	if err != nil || order.RestaurantID != restaurantIDFromContext(r.Context()) {
+		http.NotFound(w, r)
 		return
 	}
 

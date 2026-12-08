@@ -121,7 +121,7 @@ func main() {
 	httpserver.RegisterWaiterAPIRoutes(r, waiterAPIHandlers, services.Auth)
 	httpserver.RegisterManagerRoutes(r, managerHandlers, services.Auth)
 	httpserver.RegisterStaffRoutes(r, staffHandlers, services.Auth)
-	httpserver.RegisterTerminalRoutes(r, terminalHandlers)
+	httpserver.RegisterTerminalRoutes(r, terminalHandlers, services.Auth)
 	httpserver.RegisterExternalAPIRoutes(r, externalAPIHandlers, externalServices.ApiKey)
 
 	// Static files. StripPrefix removes "/assets" from the URL before looking in the folder

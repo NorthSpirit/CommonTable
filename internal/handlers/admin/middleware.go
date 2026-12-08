@@ -19,8 +19,10 @@ func RequireAdmin(adminService *adminservices.AdminService) func(http.Handler) h
 				return
 			}
 
-			_, err = adminService.ValidateAdminToken(cookie.Value)
-			if err != nil {
+			// Employee tokens are signed with the same secret, so a valid signature alone isn't enough,
+			// the token has to actually be an admin one
+			claims, err := adminService.ValidateAdminToken(cookie.Value)
+			if err != nil || !claims.IsAdmin {
 				clearSessionCookie(w)
 				http.Redirect(w, r, "/admin/login", http.StatusFound)
 				return
