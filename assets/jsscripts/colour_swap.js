@@ -1,7 +1,11 @@
+// The order here is the order Palette Swap cycles through them:
+// 1. default  (CTStyleMain.css)      - balanced, the default look
+// 2. altclean (CTStyleAltClean.css)  - colour-blind friendly
+// 3. alt      (CTStyleAlt.css)       - strong, the original look
 const themes = [
     {key: 'default', id: 'themeCSS'},
-    {key: 'alt', id: 'themeCSSAlt'},
-    {key: 'altclean', id: 'themeCSSAltClean'}
+    {key: 'altclean', id: 'themeCSSAltClean'},
+    {key: 'alt', id: 'themeCSSAlt'}
 ];
 const paletteMenuLink = document.getElementById('MColour');
 const themeKey = 'GMSTheme';

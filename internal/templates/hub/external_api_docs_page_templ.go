@@ -29,7 +29,36 @@ func ExternalApiDocsPage() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><title>CommonTable - External Orders API</title><meta charset=\"utf-8\"><link rel=\"icon\" type=\"image/png\" href=\"/assets/images/favicon.png\"><script src=\"https://cdn.tailwindcss.com\"></script><link id=\"themeCSS\" rel=\"stylesheet\" href=\"/assets/css/CTStyleMain.css\"><link id=\"themeCSSAlt\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAlt.css\" disabled><link id=\"themeCSSAltClean\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAltClean.css\" disabled><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>\n\t\t\t\thtml, body { height: 100%; }\n\t\t\t\t:root { font-family: 'Lora', serif; }\n\t\t\t\ta { color: inherit; }\n\t\t\t\tcode { font-family: monospace; }\n\t\t\t</style></head><body><div class=\"min-h-screen flex flex-col gms-dark-bg\"><header class=\"gms-dark-bg gms-light-text p-2 shadow-md\"><div class=\"container mx-auto text-center\"><h1 class=\"gms-title-text lg:text-4xl sm:text-3xl font-bold mb-1\">CommonTable</h1><p class=\"text-sm gms-demo-accent-text\">External Orders API Reference</p></div></header><nav class=\"border-y-2 gms-border-dark uppercase font-bold sticky top-0 z-50 flex gms-content-bg\"><a href=\"/hub\" class=\"flex-1 block py-2 text-center gms-content-bg gms-main-text gms-hover-bg-light\">&larr; Back to Hub</a> <a href=\"#\" id=\"MColour\" class=\"flex-1 block py-2 text-center gms-content-bg gms-main-text gms-hover-bg-light border-l-2 gms-border-medium\">Palette Swap</a></nav><main class=\"flex-1 px-6 py-6 gms-dark-bg\"><div class=\"w-full lg:w-[65%] mx-auto\"><p class=\"text-sm gms-light-text mb-6\">Reference for building a website or app that sends take-out orders to a restaurant. Orders are not placed straight away: a manager has to approve each one first.</p><div class=\"gms-content-bg gms-main-text rounded-lg shadow-lg p-4 mb-6\"><h2 class=\"text-lg font-bold mb-2\">Authentication</h2><p class=\"text-sm mb-2\">Every request needs an API key, sent as <code>Authorization: Bearer &lt;key&gt;</code>. A key belongs to one restaurant, so orders always go to that restaurant. A manager creates and revokes keys in the manager panel.</p><p class=\"text-sm\">The full key is shown only once, when it is created. A revoked key stops working immediately.</p></div><div class=\"gms-content-bg gms-main-text rounded-lg shadow-lg p-4 mb-6\"><h2 class=\"text-lg font-bold mb-2\">How an order moves</h2><ol class=\"list-decimal pl-5 text-sm space-y-1\"><li>The client gets the item ids from <code>GET /api/external/items</code>.</li><li>The client submits the order. It is stored as <em>pending</em> and nothing reaches the kitchen yet.</li><li>A manager approves it, which creates a normal take-out order with the customer's name and phone in its notes, or rejects it.</li></ol></div><div class=\"flex justify-end gap-2 mb-4 text-xs font-bold uppercase\"><button type=\"button\" id=\"apiExpandAll\" class=\"px-3 py-1 rounded gms-content-bg gms-main-text gms-hover-bg-light border gms-border-medium\">Expand all</button> <button type=\"button\" id=\"apiCollapseAll\" class=\"px-3 py-1 rounded gms-content-bg gms-main-text gms-hover-bg-light border gms-border-medium\">Collapse all</button></div>")
+		templ_7745c5c3_Err = Layout("External Orders API", "External Orders API Reference", true, externalApiDocsContent()).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+func externalApiDocsContent() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var2 == nil {
+			templ_7745c5c3_Var2 = templ.NopComponent
+		}
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text\"><div class=\"w-full\"><header class=\"mb-8 border-b-2 gms-border-medium pb-4\"><h1 class=\"gms-type-page-title gms-main-text\">External Orders API</h1><p class=\"mt-1 gms-type-lead gms-main-text opacity-80\">Reference for building a website or app that sends take-out orders to a restaurant. Orders are not placed straight away: a manager has to approve each one first.</p></header><section class=\"mb-6 rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg\"><h2 class=\"mb-2 gms-type-heading\">Authentication</h2><p class=\"mb-2 gms-type-body\">Every request needs an API key, sent as <code>Authorization: Bearer &lt;key&gt;</code>. A key belongs to one restaurant, so orders always go to that restaurant. A manager creates and revokes keys in the manager panel.</p><p class=\"gms-type-body\">The full key is shown only once, when it is created. A revoked key stops working immediately.</p></section><section class=\"mb-6 rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg\"><h2 class=\"mb-2 gms-type-heading\">How an order moves</h2><ol class=\"list-decimal space-y-1 pl-5 gms-type-body\"><li>The client gets the item ids from <code>GET /api/external/items</code>.</li><li>The client submits the order. It is stored as <em>pending</em> and nothing reaches the kitchen yet.</li><li>A manager approves it, which creates a normal take-out order with the customer's name and phone in its notes, or rejects it.</li></ol></section><div class=\"mb-4 flex justify-end gap-2\"><button type=\"button\" id=\"apiExpandAll\" class=\"cursor-pointer rounded-lg border px-3 py-1 gms-type-bold shadow-md gms-btn-submit gms-border-medium\">Expand all</button> <button type=\"button\" id=\"apiCollapseAll\" class=\"cursor-pointer rounded-lg border px-3 py-1 gms-type-bold shadow-md gms-btn-clear gms-border-medium\">Collapse all</button></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -39,16 +68,16 @@ func ExternalApiDocsPage() templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"text-xs gms-demo-accent-text mt-8 text-center\"><p>All requests/responses are JSON. Errors return ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<p class=\"mt-8 text-center gms-type-small gms-main-text opacity-70\">All requests/responses are JSON. Errors return ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var2 string
-		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs("{")
+		var templ_7745c5c3_Var3 string
+		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs("{")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/hub/external_api_docs_page.templ`, Line: 64, Col: 62}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/hub/external_api_docs_page.templ`, Line: 38, Col: 123}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -56,16 +85,16 @@ func ExternalApiDocsPage() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var3 string
-		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs("}")
+		var templ_7745c5c3_Var4 string
+		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs("}")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/hub/external_api_docs_page.templ`, Line: 64, Col: 83}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/hub/external_api_docs_page.templ`, Line: 38, Col: 144}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " with a 4xx/5xx status.</p></div></div></main><footer class=\"gms-dark-bg gms-light-text p-4 text-center gms-accent-text\"><p>&copy; 2026 Mantas \"IndomitableWastage\" Jurevičius</p></footer></div><script src=\"/assets/jsscripts/colour_swap.js\"></script><script src=\"/assets/jsscripts/api_docs.js\"></script></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " with a 4xx/5xx status.</p></div></main><script src=\"/assets/jsscripts/api_docs.js\"></script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

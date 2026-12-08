@@ -66,8 +66,7 @@ func (h *ItemHandler) Detail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// GetFoodItemForDisplay omits price — fetch it separately from the
-	// full item record rather than duplicating price into the display
-	// query.
+	// full item record rather than duplicating price into the display query.
 	fullItem, err := h.foodItemService.GetFoodItemByID(r.Context(), int32(id))
 	if err != nil {
 		renderServerError(w, r)
@@ -103,10 +102,16 @@ func (h *ItemHandler) Detail(w http.ResponseWriter, r *http.Request) {
 		menuID = menus[0].ID
 	}
 
+	quickNav, err := loadQuickNav(r.Context(), h.foodItemService, item.RestaurantID, locale)
+	if err != nil {
+		renderServerError(w, r)
+		return
+	}
+
 	view := toItemDetailView(item, allergens, ingredients, price)
 	branding := toBrandingView(restaurant)
 
-	if err := client.ItemDetailPage(locale, branding, menuID, view).Render(r.Context(), w); err != nil {
+	if err := client.ItemDetailPage(locale, branding, quickNav, menuID, view).Render(r.Context(), w); err != nil {
 		renderServerError(w, r)
 	}
 }

@@ -1,0 +1,82 @@
+/*
+ * =========================================================
+ * CommonTable – Typography classes
+ * =========================================================
+ */
+
+.gms-type-eyebrow {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.gms-type-page-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+}
+
+.gms-type-auth-title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+}
+
+.gms-type-heading {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+}
+
+.gms-type-lead {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+}
+
+.gms-type-body {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+
+.gms-type-label {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+}
+
+.gms-type-strong {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+}
+
+.gms-type-small {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.gms-type-badge {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+}
+
+.gms-type-brand {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+}
+
+.gms-type-note {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-style: italic;
+}
+
+.gms-type-bold {
+    font-weight: 700;
+}

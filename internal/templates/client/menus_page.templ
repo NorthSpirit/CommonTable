@@ -7,25 +7,25 @@ import (
 )
 
 templ MenusPage(locale string, branding shared.BrandingView, quickNav []shared.QuickNavItemView, menus []shared.MenuView) {
-	@layout.Layout(branding.Name+" - "+shared.T(locale, "menus_suffix"), &branding, locale, menusPageContent(locale, branding.Name, quickNav, menus))
+	@layout.LayoutWithSidebar(branding.Name+" - "+shared.T(locale, "menus_suffix"), &branding, locale, QuickNav(quickNav, 0, locale), menusPageContent(locale, branding.Name, menus))
 }
 
-templ menusPageContent(locale string, restaurantName string, quickNav []shared.QuickNavItemView, menus []shared.MenuView) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex items-center gap-4 mb-6 border-b-2 gms-border-medium pb-4">
-			@BackLink(helpers.WithLang("/restaurants", locale), "Back")
-			<h2 class="text-2xl font-bold gms-main-text">
-				{ restaurantName }
-			</h2>
-		</div>
-		@QuickNav(quickNav, locale)
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-			for _, menu := range menus {
-				@MenuCard(menu, locale)
-			}
-			if len(menus) == 0 {
-				<p class="text-center italic gms-main-text col-span-full">No menus found for this restaurant.</p>
-			}
+templ menusPageContent(locale string, restaurantName string, menus []shared.MenuView) {
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				@BackLink(helpers.WithLang("/restaurants", locale), "Back to restaurants")
+				<h1 class="mt-3 gms-type-page-title gms-main-text">Menus</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Pick a menu to see its dishes.</p>
+			</header>
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+				for _, menu := range menus {
+					@MenuCard(menu, locale)
+				}
+				if len(menus) == 0 {
+					<p class="col-span-full rounded-xl border border-dashed gms-border-medium p-10 text-center gms-type-note">No menus found for this restaurant.</p>
+				}
+			</div>
 		</div>
 	</main>
 }

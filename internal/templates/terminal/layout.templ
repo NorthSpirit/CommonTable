@@ -1,0 +1,85 @@
+package terminal
+
+// LayoutBare is for the terminal login: no bar, centred card, Palette Swap pill top right.
+templ LayoutBare(title string, content templ.Component) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<title>CommonTable Terminal - { title }</title>
+			<meta charset="utf-8"/>
+			<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+			<script src="https://cdn.tailwindcss.com"></script>
+			<link rel="stylesheet" href="/assets/css/CTTypography.css"/>
+			<link id="themeCSS" rel="stylesheet" href="/assets/css/CTStyleMain.css"/>
+			<link id="themeCSSAlt" rel="stylesheet" href="/assets/css/CTStyleAlt.css" disabled/>
+			<link id="themeCSSAltClean" rel="stylesheet" href="/assets/css/CTStyleAltClean.css" disabled/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<style>
+				html, body { height: 100%; }
+			</style>
+		</head>
+		<body>
+			<div id="top" class="flex min-h-screen flex-col gms-content-bg gms-main-text">
+				<div class="flex justify-end px-4 py-3 sm:px-6">
+					<a href="#" id="MColour" class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-dark-bg gms-light-text gms-border-medium gms-primary-hover-bg">
+						<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z"></path></svg>
+						Palette Swap
+					</a>
+				</div>
+				<div class="flex flex-1 items-center justify-center px-4 pb-16">
+					@content
+				</div>
+				<footer class="px-6 py-4 text-center gms-type-small gms-main-text opacity-70">
+					<p>&copy; 2026 Mantas "IndomitableWastage" Jurevičius</p>
+				</footer>
+			</div>
+			<script src="/assets/jsscripts/colour_swap.js"></script>
+		</body>
+	</html>
+}
+
+// Layout is the activated terminal: slim top bar with the restaurant and Deactivate.
+templ Layout(title string, restaurantName string, content templ.Component) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<title>CommonTable Terminal - { title }</title>
+			<meta charset="utf-8"/>
+			<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+			<script src="https://cdn.tailwindcss.com"></script>
+			<link rel="stylesheet" href="/assets/css/CTTypography.css"/>
+			<link id="themeCSS" rel="stylesheet" href="/assets/css/CTStyleMain.css"/>
+			<link id="themeCSSAlt" rel="stylesheet" href="/assets/css/CTStyleAlt.css" disabled/>
+			<link id="themeCSSAltClean" rel="stylesheet" href="/assets/css/CTStyleAltClean.css" disabled/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<style>
+				html, body { height: 100%; }
+			</style>
+		</head>
+		<body>
+			<div id="top" class="flex min-h-screen flex-col gms-content-bg gms-main-text">
+				<div class="sticky top-0 z-50 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 gms-dark-bg gms-light-text shadow-lg">
+					<div class="flex items-center gap-3">
+						<img src="/assets/images/favicon.png" alt="CommonTable" class="h-12 w-12 object-contain"/>
+						<span>
+							<span class="block gms-type-brand gms-light-text">CommonTable</span>
+							<span class="block gms-type-small gms-demo-accent-text">{ restaurantName } - Terminal</span>
+						</span>
+					</div>
+					<div class="flex items-center gap-2">
+						<a href="#" id="MColour" class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-dark-bg gms-light-text gms-border-medium gms-primary-hover-bg">
+						<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z"></path></svg>
+						Palette Swap
+					</a>
+						<a href="/terminal/logout" class="inline-flex items-center rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-btn-clear gms-border-medium">Deactivate</a>
+					</div>
+				</div>
+				@content
+				<footer class="px-6 py-4 text-center gms-type-small gms-main-text opacity-70">
+					<p>&copy; 2026 Mantas "IndomitableWastage" Jurevičius</p>
+				</footer>
+			</div>
+			<script src="/assets/jsscripts/colour_swap.js"></script>
+		</body>
+	</html>
+}

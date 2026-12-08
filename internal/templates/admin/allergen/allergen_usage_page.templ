@@ -7,24 +7,25 @@ templ AllergenUsagePage(allergenName string, items []adminshared.UsageItemView) 
 }
 
 templ allergenUsageContent(allergenName string, items []adminshared.UsageItemView) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex items-center gap-4 mb-6 border-b-2 gms-border-medium pb-4">
-			@adminshared.BackLink("/admin/allergens", "Back")
-			<h2 class="text-2xl font-bold gms-main-text">
-				Items containing "{ allergenName }"
-			</h2>
-		</div>
-		<div class="w-full lg:w-[65%] mx-auto">
-			if len(items) == 0 {
-				<p class="italic gms-main-text">Not currently used by any food item. Safe to delete.</p>
-			} else {
-				<p class="mb-4 opacity-80">Used by { adminshared.Itoa(int32(len(items))) } item(s). Deleting this allergen will remove it from all of them.</p>
-				<ul class="list-disc pl-5">
-					for _, item := range items {
-						<li class="gms-main-text">{ item.Name }</li>
-					}
-				</ul>
-			}
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				@adminshared.BackLink("/admin/allergens", "Back to allergens")
+				<h1 class="mt-3 gms-type-page-title gms-main-text">Items containing "{ allergenName }"</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Food items that carry this allergen.</p>
+			</header>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				if len(items) == 0 {
+					<p class="gms-type-note">Not currently used by any food item. Safe to delete.</p>
+				} else {
+					<p class="mb-4 gms-type-body opacity-80">Used by { adminshared.Itoa(int32(len(items))) } item(s). Deleting this allergen will remove it from all of them.</p>
+					<ul class="list-disc pl-5 gms-type-body">
+						for _, item := range items {
+							<li>{ item.Name }</li>
+						}
+					</ul>
+				}
+			</section>
 		</div>
 	</main>
 }

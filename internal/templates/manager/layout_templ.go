@@ -42,51 +42,91 @@ func Layout(title string, employeeName string, content templ.Component) templ.Co
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</title><meta charset=\"utf-8\"><link rel=\"icon\" type=\"image/png\" href=\"/assets/images/favicon.png\"><script src=\"https://cdn.tailwindcss.com\"></script><link id=\"themeCSS\" rel=\"stylesheet\" href=\"/assets/css/CTStyleMain.css\"><link id=\"themeCSSAlt\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAlt.css\" disabled><link id=\"themeCSSAltClean\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAltClean.css\" disabled><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>\r\n\t\t\t\thtml, body { height: 100%; }\r\n\t\t\t\t:root { font-family: 'Lora', serif; }\r\n\t\t\t\ta { color: inherit; }\r\n\t\t\t</style></head><body><div class=\"min-h-screen flex flex-col gms-dark-bg\"><header class=\"gms-dark-bg gms-light-text p-2 shadow-md\"><div class=\"container mx-auto text-center\"><h1 class=\"gms-title-text lg:text-3xl sm:text-2xl font-bold mb-1\">CommonTable Manager</h1><p class=\"text-sm gms-demo-accent-text\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</title><meta charset=\"utf-8\"><link rel=\"icon\" type=\"image/png\" href=\"/assets/images/favicon.png\"><script src=\"https://cdn.tailwindcss.com\"></script><link rel=\"stylesheet\" href=\"/assets/css/CTTypography.css\"><link id=\"themeCSS\" rel=\"stylesheet\" href=\"/assets/css/CTStyleMain.css\"><link id=\"themeCSSAlt\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAlt.css\" disabled><link id=\"themeCSSAltClean\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAltClean.css\" disabled><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>\n\t\t\t\thtml, body { height: 100%; }\n\t\t\t</style></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var3 string
-		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(title)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/manager/layout.templ`, Line: 26, Col: 53}
+		if employeeName == "" {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div id=\"top\" class=\"flex min-h-screen flex-col gms-content-bg gms-main-text\"><div class=\"flex justify-end px-4 py-3 sm:px-6\"><a href=\"#\" id=\"MColour\" class=\"inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-dark-bg gms-light-text gms-border-medium gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z\"></path></svg> Palette Swap</a></div><div class=\"flex flex-1 items-center justify-center px-4 pb-16\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = content.Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div><footer class=\"px-6 py-4 text-center gms-type-small gms-main-text opacity-70\"><p>&copy; 2026 CommonTable Manager</p></footer></div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<div id=\"top\" class=\"flex min-h-screen flex-col lg:block lg:pl-64 gms-content-bg\"><aside class=\"sticky top-0 z-50 lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 flex flex-col gms-dark-bg gms-light-text shadow-lg lg:overflow-y-auto\"><div class=\"flex items-center justify-between px-4 py-3 lg:px-5 lg:py-5\"><a href=\"/manager\" class=\"flex items-center gap-3\"><img src=\"/assets/images/favicon.png\" alt=\"CommonTable\" class=\"h-12 w-12 object-contain\"> <span class=\"\"><span class=\"block gms-type-brand gms-light-text\">CommonTable</span> <span class=\"block gms-type-small gms-demo-accent-text\">Manager</span></span></a> <button id=\"menu-toggle\" type=\"button\" aria-label=\"Toggle menu\" class=\"lg:hidden rounded-md p-2 gms-light-text gms-primary-hover-bg\"><svg class=\"h-6 w-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div><nav id=\"menu-items\" class=\"hidden lg:flex lg:flex-1 flex-col px-3 pb-4\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			if employeeName != "" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<ul class=\"space-y-1\"><li><a href=\"/manager\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z\"></path></svg> Dashboard</a></li><li><a href=\"/manager/menus\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 6.25v13m0-13C10.83 5.48 9.25 5 7.5 5S4.17 5.48 3 6.25v13C4.17 18.48 5.75 18 7.5 18s3.33.48 4.5 1.25m0-13C13.17 5.48 14.75 5 16.5 5c1.75 0 3.33.48 4.5 1.25v13C19.83 18.48 18.25 18 16.5 18c-1.75 0-3.33.48-4.5 1.25\"></path></svg> Menus</a></li><li><a href=\"/manager/orders\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z\"></path></svg> Orders</a></li><li><a href=\"/manager/employees\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z\"></path></svg> Employees</a></li><li><a id=\"nav-chat-link\" href=\"/manager/chat\" data-poll-url=\"/manager/chat/messages\" data-storage-key=\"chat_last_read_manager\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.25 8.5c0-1.6-1.1-2.97-2.62-3.2A48 48 0 0 0 12 5c-1.9 0-3.78.1-5.63.3C4.85 5.53 3.75 6.9 3.75 8.5v5c0 1.6 1.1 2.97 2.62 3.2.9.13 1.8.23 2.7.28V20l3.3-3.2c.87-.02 1.74-.08 2.6-.2 1.52-.23 2.62-1.6 2.62-3.2z\"></path></svg> Chat</a></li><li><a href=\"/manager/profile\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614\"></path></svg> Restaurant Profile</a></li><li><a href=\"/manager/my-profile\" class=\"nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0zM4.5 20.1a7.5 7.5 0 0 1 15 0A17.9 17.9 0 0 1 12 21.75c-2.68 0-5.22-.59-7.5-1.65z\"></path></svg> My Profile</a></li></ul>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"mt-auto pt-6\"><ul class=\"space-y-1 border-t-2 gms-border-medium pt-4\"><li><a href=\"#\" id=\"MColour\" class=\"flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z\"></path></svg> Palette Swap</a></li>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			if employeeName != "" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<li><a href=\"/manager/logout\" class=\"flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9\"></path></svg> Logout</a></li>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</ul>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			if employeeName != "" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<p class=\"mt-4 px-3 gms-type-small gms-demo-accent-text\">Signed in as <span class=\"gms-light-text\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var3 string
+				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(employeeName)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/manager/layout.templ`, Line: 118, Col: 122}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</span></p>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div></nav></aside><div class=\"flex flex-1 flex-col lg:min-h-screen\"><div class=\"flex flex-1 flex-col\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = content.Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</div><footer class=\"px-6 py-4 text-center gms-type-small gms-main-text opacity-70\"><p>&copy; 2026 CommonTable Manager</p></footer></div></div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<script>\n\t\t\t\tdocument.querySelectorAll('.nav-link').forEach(function (a) {\n\t\t\t\t\tvar p = a.getAttribute('href');\n\t\t\t\t\tif (location.pathname === p || (p !== '/manager' && location.pathname.indexOf(p + '/') === 0)) {\n\t\t\t\t\t\ta.setAttribute('aria-current', 'page');\n\t\t\t\t\t\ta.classList.add('gms-primary-bg');\n\t\t\t\t\t}\n\t\t\t\t});\n\t\t\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if employeeName != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<p class=\"text-xs opacity-80 mt-1\">Logged in as ")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var4 string
-			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(employeeName)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/manager/layout.templ`, Line: 28, Col: 69}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<script src=\"/assets/jsscripts/hamburger.js\"></script>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div></header><nav class=\"border-y-2 gms-border-dark uppercase font-bold sticky top-0 z-50 flex flex-col md:flex-row md:justify-center gms-content-bg\"><ul class=\"list-none m-0 w-full flex flex-col md:flex-row md:justify-center md:items-stretch text-center\"><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Dashboard</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager/menus\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Menus</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager/employees\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Employees</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager/orders\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Orders</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a id=\"nav-chat-link\" href=\"/manager/chat\" data-poll-url=\"/manager/chat/messages\" data-storage-key=\"chat_last_read_manager\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Chat</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager/profile\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Restaurant Profile</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager/my-profile\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">My Profile</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"#\" id=\"MColour\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Palette Swap</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/manager/logout\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Logout</a></li></ul></nav><div class=\"flex flex-col flex-1\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = content.Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div><footer class=\"gms-dark-bg gms-light-text p-4 text-center gms-accent-text\"><p>&copy; 2026 CommonTable Manager</p></footer></div><script src=\"/assets/jsscripts/chat_unread.js\"></script><script src=\"/assets/jsscripts/colour_swap.js\"></script><script src=\"/assets/jsscripts/limit_notice.js\"></script></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<script src=\"/assets/jsscripts/chat_unread.js\"></script><script src=\"/assets/jsscripts/colour_swap.js\"></script><script src=\"/assets/jsscripts/limit_notice.js\"></script></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

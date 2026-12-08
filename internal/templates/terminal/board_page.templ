@@ -10,54 +10,44 @@ type PendingOrderView struct {
 }
 
 templ BoardPage(restaurantName string, orders []PendingOrderView) {
-	<!DOCTYPE html>
-	<html lang="en">
-		<head>
-			<title>CommonTable Terminal - { restaurantName }</title>
-			<meta charset="utf-8"/>
-			<script src="https://cdn.tailwindcss.com"></script>
-			<link rel="stylesheet" href="/assets/css/CTStyleMain.css"/>
-			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-		</head>
-		<body class="min-h-screen gms-dark-bg gms-light-text p-6">
-			<div class="max-w-2xl mx-auto">
-				<div class="flex justify-between items-center mb-6">
-					<h1 class="text-2xl font-bold">{ restaurantName } — Terminal</h1>
-					<a href="/terminal/logout" class="text-sm underline">Deactivate</a>
-				</div>
-				<div class="space-y-4">
-					for _, o := range orders {
-						<div class="gms-content-bg gms-main-text rounded-lg shadow-lg p-4">
-							<div class="flex justify-between items-center mb-3">
-								<div>
-									<p class="font-bold">{ o.TableLabel }</p>
-									<p class="text-xs opacity-70">Order #{ strconv.Itoa(int(o.OrderNumber)) }</p>
-								</div>
-								<p class="text-xl font-bold">€{ formatAmount(o.Remaining) }</p>
+	@Layout(restaurantName, restaurantName, boardContent(orders))
+}
+
+templ boardContent(orders []PendingOrderView) {
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				<h1 class="gms-type-page-title gms-main-text">Awaiting Payment</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Tap to simulate a customer paying by card.</p>
+			</header>
+			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+				for _, o := range orders {
+					<section class="flex flex-col rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+						<div class="mb-4 flex items-start justify-between gap-3">
+							<div>
+								<h2 class="gms-type-heading">{ o.TableLabel }</h2>
+								<p class="gms-type-small opacity-80">Order #{ strconv.Itoa(int(o.OrderNumber)) }</p>
 							</div>
-							<div class="flex gap-2">
-								<form method="POST" action={ templ.URL("/terminal/orders/" + strconv.Itoa(int(o.OrderID)) + "/simulate") }>
-									<input type="hidden" name="outcome" value="success"/>
-									<button type="submit" class="px-4 py-2 text-sm font-bold rounded-md shadow gms-btn-submit border gms-border-medium">
-										💳 Simulate Tap — Approve
-									</button>
-								</form>
-								<form method="POST" action={ templ.URL("/terminal/orders/" + strconv.Itoa(int(o.OrderID)) + "/simulate") }>
-									<input type="hidden" name="outcome" value="declined"/>
-									<button type="submit" class="px-4 py-2 text-sm font-bold rounded-md shadow gms-btn-clear border gms-border-medium">
-										Simulate Tap — Decline
-									</button>
-								</form>
-							</div>
+							<p class="gms-type-heading">€{ formatAmount(o.Remaining) }</p>
 						</div>
-					}
-					if len(orders) == 0 {
-						<p class="text-center italic opacity-70">No orders currently awaiting payment.</p>
-					}
-				</div>
+						<div class="mt-auto flex flex-wrap gap-2">
+							<form method="POST" action={ templ.URL("/terminal/orders/" + strconv.Itoa(int(o.OrderID)) + "/simulate") }>
+								<input type="hidden" name="outcome" value="success"/>
+								<button type="submit" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">Simulate Tap — Approve</button>
+							</form>
+							<form method="POST" action={ templ.URL("/terminal/orders/" + strconv.Itoa(int(o.OrderID)) + "/simulate") }>
+								<input type="hidden" name="outcome" value="declined"/>
+								<button type="submit" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-clear gms-border-medium">Simulate Tap — Decline</button>
+							</form>
+						</div>
+					</section>
+				}
+				if len(orders) == 0 {
+					<p class="col-span-full rounded-xl border border-dashed gms-border-medium p-10 text-center gms-type-note">No orders currently awaiting payment.</p>
+				}
 			</div>
-		</body>
-	</html>
+		</div>
+	</main>
 }
 
 func formatAmount(amount float64) string {

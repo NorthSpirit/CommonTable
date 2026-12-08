@@ -8,54 +8,53 @@ templ MenuDetailPage(restaurantID int32, menu adminshared.MenuView, items []admi
 }
 
 templ menuDetailContent(restaurantID int32, menu adminshared.MenuView, items []adminshared.FoodItemView) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex justify-between items-center mb-6 border-b-2 gms-border-medium pb-4">
-			<div class="flex items-center gap-4">
-				@adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/menus", "Back")
-				<h2 class="text-2xl font-bold gms-main-text">{ menu.Name }</h2>
-			</div>
-			<a href={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/new") } class="inline-flex items-center px-4 py-2 font-bold rounded-lg shadow-md gms-btn-submit border gms-border-medium">
-				+ New Item
-			</a>
-		</div>
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-			for _, item := range items {
-				<div class={ "flex flex-col border gms-border-medium rounded-lg shadow-lg overflow-hidden", templ.KV("opacity-50", item.IsDeleted) }>
-					<div class="h-32 w-full bg-gray-200 flex items-center justify-center relative">
-						if item.ImageURL != "" {
-							<img src={ item.ImageURL } alt={ item.Name } class="h-full w-full object-cover"/>
-						} else {
-							<div class="text-gray-500 italic">No Image</div>
-						}
-						if item.IsDeleted {
-							<div class="absolute top-1 right-1 px-2 py-0.5 text-xs font-bold rounded bg-red-600 text-white">DELETED</div>
-						} else if !item.IsAvailable {
-							<div class="absolute top-1 right-1 px-2 py-0.5 text-xs font-bold rounded bg-yellow-500 text-black">UNAVAILABLE</div>
-						}
-					</div>
-					<div class="flex flex-col flex-1 p-4">
-						<h4 class="text-lg font-bold gms-main-text">{ item.Name }</h4>
-						<p class="text-sm font-semibold gms-main-text">€{ formatPrice(item.Price) }</p>
-						<div class="flex gap-2 mt-auto pt-3">
-							<a href={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/" + adminshared.Itoa(item.ID) + "/edit") } class="px-3 py-1 text-sm font-bold rounded-md shadow gms-btn-submit border gms-border-medium">
-								Edit
-							</a>
-							if item.IsDeleted {
-								<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/" + adminshared.Itoa(item.ID) + "/restore") }>
-									<button type="submit" class="px-3 py-1 text-sm font-bold rounded-md shadow gms-btn-submit border gms-border-medium">Restore</button>
-								</form>
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 gms-border-medium pb-4">
+				<div>
+					@adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/menus", "Back to menus")
+					<h1 class="mt-3 gms-type-page-title gms-main-text">{ menu.Name }</h1>
+					<p class="mt-1 gms-type-lead gms-main-text opacity-80">Add, edit or remove the dishes on this menu.</p>
+				</div>
+				<a href={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/new") } class="inline-flex items-center rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">+ New Item</a>
+			</header>
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+				for _, item := range items {
+					<div class={ "flex flex-col overflow-hidden rounded-xl border gms-border-medium gms-dark-bg gms-light-text shadow-lg", templ.KV("opacity-50", item.IsDeleted) }>
+						<div class="relative flex h-36 w-full items-center justify-center gms-media-bg">
+							if item.ImageURL != "" {
+								<img src={ item.ImageURL } alt={ item.Name } class="h-full w-full object-cover"/>
 							} else {
-								<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/" + adminshared.Itoa(item.ID) + "/delete") } onsubmit="return confirm('Delete this item? Order history is preserved.');">
-									<button type="submit" class="px-3 py-1 text-sm font-bold rounded-md shadow gms-btn-clear border gms-border-medium">Delete</button>
-								</form>
+								<div class="gms-type-note gms-media-text opacity-70">No Image</div>
+							}
+							if item.IsDeleted {
+								<div class="absolute right-2 top-2 rounded bg-red-600 px-2 py-0.5 gms-type-badge text-white">DELETED</div>
+							} else if !item.IsAvailable {
+								<div class="absolute right-2 top-2 rounded bg-yellow-500 px-2 py-0.5 gms-type-badge text-black">UNAVAILABLE</div>
 							}
 						</div>
+						<div class="flex flex-1 flex-col p-4">
+							<h2 class="gms-type-heading">{ item.Name }</h2>
+							<p class="mt-1 gms-type-strong gms-demo-accent-text">€{ formatPrice(item.Price) }</p>
+							<div class="mt-auto flex flex-wrap gap-2 pt-3">
+								<a href={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/" + adminshared.Itoa(item.ID) + "/edit") } class="rounded-lg border px-3 py-1 gms-type-bold shadow-md gms-btn-submit gms-border-medium">Edit</a>
+								if item.IsDeleted {
+									<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/" + adminshared.Itoa(item.ID) + "/restore") }>
+										<button type="submit" class="rounded-lg border px-3 py-1 gms-type-bold shadow-md gms-btn-submit gms-border-medium">Restore</button>
+									</form>
+								} else {
+									<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/menus/" + adminshared.Itoa(menu.ID) + "/items/" + adminshared.Itoa(item.ID) + "/delete") } onsubmit="return confirm('Delete this item? Order history is preserved.');">
+										<button type="submit" class="rounded-lg border px-3 py-1 gms-type-bold shadow-md gms-btn-clear gms-border-medium">Delete</button>
+									</form>
+								}
+							</div>
+						</div>
 					</div>
-				</div>
-			}
-			if len(items) == 0 {
-				<p class="text-center italic gms-main-text col-span-full">No items on this menu yet.</p>
-			}
+				}
+				if len(items) == 0 {
+					<p class="col-span-full rounded-xl border border-dashed gms-border-medium p-10 text-center gms-type-note">No items on this menu yet.</p>
+				}
+			</div>
 		</div>
 	</main>
 }

@@ -83,15 +83,10 @@ func (h *RestaurantHandler) Menus(w http.ResponseWriter, r *http.Request) {
 		menuViews = append(menuViews, toMenuView(menu))
 	}
 
-	popularItems, err := h.foodItemService.ListMostOrderedItemsByRestaurant(r.Context(), int32(id), locale, 8)
+	quickNavViews, err := loadQuickNav(r.Context(), h.foodItemService, int32(id), locale)
 	if err != nil {
 		renderServerError(w, r)
 		return
-	}
-
-	quickNavViews := make([]shared.QuickNavItemView, 0, len(popularItems))
-	for _, item := range popularItems {
-		quickNavViews = append(quickNavViews, toQuickNavItemView(item))
 	}
 
 	branding := toBrandingView(restaurant)

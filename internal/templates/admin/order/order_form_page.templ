@@ -7,57 +7,57 @@ templ OrderFormPage(restaurantID int32, tables []adminshared.TableOptionView, wa
 }
 
 templ orderFormContent(restaurantID int32, tables []adminshared.TableOptionView, waiters []adminshared.EmployeeOptionView, items []adminshared.MenuItemOptionView, errorMessage string) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex items-center gap-4 mb-6 border-b-2 gms-border-medium pb-4">
-			@adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/orders", "Back")
-			<h2 class="text-2xl font-bold gms-main-text">
-				Create Order Manually
-			</h2>
-		</div>
-		<p class="text-sm opacity-70 mb-6 w-full lg:w-[65%] mx-auto">For emergency use only — normal orders should go through the waiter app.</p>
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				@adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/orders", "Back to orders")
+				<h1 class="mt-3 gms-type-page-title gms-main-text">Create Order Manually</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">For emergency use only — normal orders should go through the waiter app.</p>
+			</header>
 		if errorMessage != "" {
-			<p class="mb-4 p-2 rounded bg-red-100 text-red-800 text-sm w-full lg:w-[65%] mx-auto">{ errorMessage }</p>
+			<p class="mb-4 rounded-lg bg-red-100 p-3 gms-type-body text-red-800">{ errorMessage }</p>
 		}
-		<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/orders/new") } class="w-full lg:w-[65%] mx-auto">
-			<fieldset class="border p-4 rounded-lg gms-border-medium mb-4">
-				<legend class="text-lg font-semibold px-2">Order Details</legend>
-				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Table</span>
-					<select name="table_id" required class="p-2 border gms-border-medium rounded-md w-full">
+		<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/orders/new") } class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Order Details</h2>
+				<label class="mb-4 block">
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Table</span>
+					<select name="table_id" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">
 						<option value="0">Take-Out (no table)</option>
 						for _, t := range tables {
 							<option value={ adminshared.Itoa(t.ID) }>Table { adminshared.Itoa(t.Number) }</option>
 						}
 					</select>
 				</label>
-				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Waiter</span>
-					<select name="waiter_id" required class="p-2 border gms-border-medium rounded-md w-full">
+				<label class="mb-4 block">
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Waiter</span>
+					<select name="waiter_id" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">
 						for _, e := range waiters {
 							<option value={ adminshared.Itoa(e.ID) }>{ e.Name }</option>
 						}
 					</select>
 				</label>
 				<label class="block">
-					<span class="text-sm font-medium mb-1 block">Notes</span>
-					<textarea name="notes" rows="2" class="p-2 border gms-border-medium rounded-md w-full"></textarea>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Notes</span>
+					<textarea name="notes" rows="2" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"></textarea>
 				</label>
-			</fieldset>
-			<fieldset class="border p-4 rounded-lg gms-border-medium mb-4">
-				<legend class="text-lg font-semibold px-2">Items</legend>
-				<div class="max-h-64 overflow-y-auto border gms-border-medium rounded p-2">
+			</section>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Items</h2>
+				<div class="max-h-96 overflow-y-auto rounded-lg border gms-border-medium p-2">
 					for _, item := range items {
 						<label class="flex items-center gap-2 py-1">
-							<input type="number" name={ "quantity_" + adminshared.Itoa(item.ID) } min="0" value="0" class="p-1 border gms-border-medium rounded w-16"/>
-							<span class="text-sm">{ item.Name } — €{ adminshared.FormatPrice(item.Price) }</span>
+							<input type="number" name={ "quantity_" + adminshared.Itoa(item.ID) } min="0" value="0" class="w-16 rounded-lg border gms-border-medium px-2 py-1 gms-dark-text"/>
+							<span class="gms-type-body">{ item.Name } — €{ adminshared.FormatPrice(item.Price) }</span>
 						</label>
 					}
 				</div>
-				<p class="text-xs opacity-70 mt-2">Set a quantity above 0 for each item to include.</p>
-			</fieldset>
-			<div class="flex justify-end">
-				<input type="submit" value="Create Order" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium"/>
+				<p class="mt-2 gms-type-small opacity-80">Set a quantity above 0 for each item to include.</p>
+			</section>
+			<div class="flex justify-end lg:col-span-2">
+				<input type="submit" value="Create Order" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium"/>
 			</div>
 		</form>
+		</div>
 	</main>
 }

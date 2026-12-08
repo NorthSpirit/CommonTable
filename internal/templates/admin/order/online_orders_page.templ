@@ -29,77 +29,76 @@ templ OnlineOrdersPage(restaurantID int32, restaurantName string, message string
 }
 
 templ onlineOrdersPageContent(restaurantID int32, restaurantName string, message string, managers []ManagerOptionView, orders []OnlineOrderView) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex justify-between items-center mb-6 border-b-2 gms-border-medium pb-4">
-			<div class="flex items-center gap-4">
-				@adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/orders", "Back")
-				<h2 class="text-2xl font-bold gms-main-text">Online Orders</h2>
-			</div>
-		</div>
-		if message != "" {
-			<p class="mb-4 p-2 rounded bg-green-100 text-green-800 text-sm">{ message }</p>
-		}
-		if len(orders) == 0 {
-			<p class="italic opacity-70">No online orders are waiting for approval.</p>
-		}
-		<div class="space-y-4">
-			for _, o := range orders {
-				<div class="border-2 gms-border-medium rounded-lg p-4">
-					<div class="flex flex-col sm:flex-row sm:justify-between gap-1 mb-2">
-						<p class="font-bold">{ o.CustomerName } &middot; { o.CustomerPhone }</p>
-						<p class="text-xs opacity-70">{ o.CreatedAt }</p>
-					</div>
-					if o.Notes != "" {
-						<p class="text-sm mb-2 italic">{ o.Notes }</p>
-					}
-					<table class="w-full text-sm mb-2">
-						<tbody class="divide-y gms-border-medium">
-							for _, item := range o.Items {
-								<tr>
-									<td class="py-1">
-										{ adminshared.Itoa(item.Quantity) } &times; { item.Name }
-										if item.Notes != "" {
-											<span class="text-xs italic opacity-70">({ item.Notes })</span>
-										}
-									</td>
-									<td class="py-1 text-right">{ item.UnitPrice }</td>
-								</tr>
-							}
-						</tbody>
-					</table>
-					<p class="text-sm font-bold text-right mb-3">Total: { o.Total }</p>
-					<div class="flex flex-col sm:flex-row gap-2 sm:items-center">
-						<button type="button" data-approve-action={ "/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/orders/online/" + adminshared.Itoa(o.ID) + "/approve" } class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium">
-							Approve
-						</button>
-						<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/orders/online/" + adminshared.Itoa(o.ID) + "/reject") } class="flex flex-1 gap-2">
-							<input type="text" name="reason" maxlength="500" placeholder="Reason (optional)" class="flex-1 p-2 border gms-border-medium rounded-md gms-content-bg gms-main-text"/>
-							<input type="submit" value="Reject" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-clear border gms-border-medium"/>
-						</form>
-					</div>
-				</div>
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				@adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/orders", "Back to orders")
+				<h1 class="mt-3 gms-type-page-title gms-main-text">Online Orders</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Orders from the website or app waiting for approval.</p>
+			</header>
+			if message != "" {
+				<p class="mb-4 rounded-lg bg-green-100 p-3 gms-type-body text-green-800">{ message }</p>
 			}
-		</div>
-		<dialog id="approve-dialog" class="rounded-lg p-4 gms-content-bg gms-main-text border-2 gms-border-medium">
-			<form id="approve-form" method="POST" action="">
-				<h3 class="text-lg font-bold mb-3">Approve as</h3>
-				if len(managers) == 0 {
-					<p class="text-sm italic mb-3">This restaurant has no active manager.</p>
-				} else {
-					<select name="employee_id" required class="w-full p-2 mb-3 border gms-border-medium rounded-md gms-content-bg gms-main-text">
-						for _, m := range managers {
-							<option value={ adminshared.Itoa(m.ID) }>{ m.Name }</option>
+			if len(orders) == 0 {
+				<p class="rounded-xl border border-dashed gms-border-medium p-10 text-center gms-type-note">No online orders are waiting for approval.</p>
+			}
+			<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+				for _, o := range orders {
+					<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+						<div class="mb-2 flex flex-col gap-1 sm:flex-row sm:justify-between">
+							<h2 class="gms-type-heading">{ o.CustomerName } &middot; { o.CustomerPhone }</h2>
+							<p class="gms-type-small opacity-80">{ o.CreatedAt }</p>
+						</div>
+						if o.Notes != "" {
+							<p class="mb-2 gms-type-note">{ o.Notes }</p>
 						}
-					</select>
+						<table class="mb-2 w-full gms-type-body">
+							<tbody class="divide-y gms-border-medium">
+								for _, item := range o.Items {
+									<tr>
+										<td class="py-1">
+											{ adminshared.Itoa(item.Quantity) } &times; { item.Name }
+											if item.Notes != "" {
+												<span class="gms-type-small opacity-80">({ item.Notes })</span>
+											}
+										</td>
+										<td class="py-1 text-right">{ item.UnitPrice }</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+						<p class="mb-3 text-right gms-type-strong">Total: { o.Total }</p>
+						<div class="flex flex-col gap-2 border-t gms-border-medium pt-4 sm:flex-row sm:items-center">
+							<button type="button" data-approve-action={ "/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/orders/online/" + adminshared.Itoa(o.ID) + "/approve" } class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">Approve</button>
+							<form method="POST" action={ templ.URL("/admin/restaurants/" + adminshared.Itoa(restaurantID) + "/orders/online/" + adminshared.Itoa(o.ID) + "/reject") } class="flex flex-1 gap-2">
+								<input type="text" name="reason" maxlength="500" placeholder="Reason (optional)" class="w-full flex-1 rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+								<input type="submit" value="Reject" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-clear gms-border-medium"/>
+							</form>
+						</div>
+					</section>
 				}
-				<div class="flex justify-end gap-2">
-					<button type="button" data-dialog-close class="px-4 py-2 font-bold rounded-lg border gms-border-medium gms-content-bg gms-main-text">Cancel</button>
-					if len(managers) > 0 {
-						<input type="submit" value="Approve" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium"/>
+			</div>
+			<dialog id="approve-dialog" class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<form id="approve-form" method="POST" action="">
+					<h2 class="mb-3 gms-type-heading">Approve as</h2>
+					if len(managers) == 0 {
+						<p class="mb-3 gms-type-note">This restaurant has no active manager.</p>
+					} else {
+						<select name="employee_id" required class="mb-3 w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">
+							for _, m := range managers {
+								<option value={ adminshared.Itoa(m.ID) }>{ m.Name }</option>
+							}
+						</select>
 					}
-				</div>
-			</form>
-		</dialog>
+					<div class="flex justify-end gap-2">
+						<button type="button" data-dialog-close class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-clear gms-border-medium">Cancel</button>
+						if len(managers) > 0 {
+							<input type="submit" value="Approve" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium"/>
+						}
+					</div>
+				</form>
+			</dialog>
+		</div>
 	</main>
 	<script src="/assets/jsscripts/online_orders.js"></script>
 }

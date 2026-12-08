@@ -1,84 +1,153 @@
 package adminshared
 
+templ pageHead(title string) {
+	<head>
+		<title>CommonTable Admin - { title }</title>
+		<meta charset="utf-8"/>
+		<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link rel="stylesheet" href="/assets/css/CTTypography.css"/>
+		<link id="themeCSS" rel="stylesheet" href="/assets/css/CTStyleMain.css"/>
+		<link id="themeCSSAlt" rel="stylesheet" href="/assets/css/CTStyleAlt.css" disabled/>
+		<link id="themeCSSAltClean" rel="stylesheet" href="/assets/css/CTStyleAltClean.css" disabled/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<style>
+			html, body { height: 100%; }
+		</style>
+	</head>
+}
+
+// Layout is the logged-in admin page: left sidebar on wide screens, top bar + hamburger on phones.
 templ Layout(title string, content templ.Component) {
 	<!DOCTYPE html>
 	<html lang="en">
-		<head>
-			<title>CommonTable Admin - { title }</title>
-			<meta charset="utf-8"/>
-			<link rel="icon" type="image/png" href="/assets/images/favicon.png"/>
-			<script src="https://cdn.tailwindcss.com"></script>
-			<link id="themeCSS" rel="stylesheet" href="/assets/css/CTStyleMain.css"/>
-			<link id="themeCSSAlt" rel="stylesheet" href="/assets/css/CTStyleAlt.css" disabled/>
-			<link id="themeCSSAltClean" rel="stylesheet" href="/assets/css/CTStyleAltClean.css" disabled/>
-			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-			<style>
-				html, body { height: 100%; }
-				:root { font-family: 'Lora', serif; }
-				a { color: inherit; }
-			</style>
-		</head>
+		@pageHead(title)
 		<body>
-			<div id="top" class="min-h-screen flex flex-col gms-dark-bg">
-				<header class="gms-dark-bg gms-light-text p-2 shadow-md">
-					<div class="container mx-auto text-center">
-						<h1 class="gms-title-text lg:text-4xl sm:text-3xl font-bold mb-1">
-							CommonTable Admin
-						</h1>
-						<p class="text-sm gms-demo-accent-text">{ title }</p>
-					</div>
-				</header>
-				<nav class="border-y-2 gms-border-dark uppercase font-bold sticky top-0 z-50 flex flex-col lg:flex-row lg:justify-center gms-content-bg">
-					<div class="lg:hidden w-full">
-						<button id="menu-toggle" class="px-4 py-1 w-full flex items-center justify-between gms-main-text gms-hover-bg-light rounded">
-							<div class="flex items-center space-x-2">
-								<svg class="w-6 h-6" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-								</svg>
-								<span class="text-base font-bold tracking-wider">Menu</span>
-							</div>
+			<div id="top" class="flex min-h-screen flex-col lg:block lg:pl-64 gms-content-bg">
+				<aside class="sticky top-0 z-50 lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 flex flex-col gms-dark-bg gms-light-text shadow-lg lg:overflow-y-auto">
+					<div class="flex items-center justify-between px-4 py-3 lg:px-5 lg:py-5">
+						<a href="/admin" class="flex items-center gap-3">
+							<img src="/assets/images/favicon.png" alt="CommonTable" class="h-12 w-12 object-contain"/>
+							<span class="">
+								<span class="block gms-type-brand gms-light-text">CommonTable</span>
+								<span class="block gms-type-small gms-demo-accent-text">Admin</span>
+							</span>
+						</a>
+						<button id="menu-toggle" type="button" aria-label="Toggle menu" class="lg:hidden rounded-md p-2 gms-light-text gms-primary-hover-bg">
+							<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+							</svg>
 						</button>
 					</div>
-					<ul id="menu-items" class="hidden lg:flex list-none m-0 w-full flex-col lg:flex-row lg:justify-center lg:items-stretch text-center">
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Dashboard</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/homepage" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Homepage Content</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/restaurants" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Restaurants</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/ingredients" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Ingredients</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/allergens" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Allergens</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/tables" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Tables</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="#" id="MColour" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Palette Swap</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/change-password" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Change Password</a>
-						</li>
-						<li class="border gms-border-medium w-full lg:flex-1">
-							<a href="/admin/logout" class="block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light">Logout</a>
-						</li>
-					</ul>
-				</nav>
-				<div class="flex flex-col flex-1">
-					@content
+					<nav id="menu-items" class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto lg:flex lg:max-h-none lg:flex-1 flex-col px-3 pb-4">
+						<ul class="space-y-1">
+							<li>
+								<a href="/admin" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"></path></svg>
+									Dashboard
+								</a>
+							</li>
+							<li>
+								<a href="/admin/homepage" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"></path></svg>
+									Homepage Content
+								</a>
+							</li>
+							<li>
+								<a href="/admin/restaurants" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614"></path></svg>
+									Restaurants
+								</a>
+							</li>
+							<li>
+								<a href="/admin/ingredients" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"></path></svg>
+									Ingredients
+								</a>
+							</li>
+							<li>
+								<a href="/admin/allergens" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"></path></svg>
+									Allergens
+								</a>
+							</li>
+							<li>
+								<a href="/admin/tables" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5v13.5H3.75zM3.75 10.5h16.5M3.75 15h16.5M9.75 5.25v13.5"></path></svg>
+									Tables
+								</a>
+							</li>
+							<li>
+								<a href="/admin/change-password" class="nav-link flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+									<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"></path></svg>
+									Change Password
+								</a>
+							</li>
+						</ul>
+						<div class="mt-auto pt-6">
+							<ul class="space-y-1 border-t-2 gms-border-medium pt-4">
+								<li>
+									<a href="#" id="MColour" class="flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+										<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z"></path></svg>
+										Palette Swap
+									</a>
+								</li>
+								<li>
+									<a href="/admin/logout" class="flex items-center gap-3 rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+										<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"></path></svg>
+										Logout
+									</a>
+								</li>
+							</ul>
+						</div>
+					</nav>
+				</aside>
+				<div class="flex flex-1 flex-col lg:min-h-screen">
+					<div class="flex flex-1 flex-col">
+						@content
+					</div>
+					<footer class="px-6 py-4 text-center gms-type-small gms-main-text opacity-70">
+						<p>&copy; 2026 Mantas "IndomitableWastage" Jurevičius</p>
+					</footer>
 				</div>
-				<footer class="gms-dark-bg gms-light-text p-4 text-center gms-accent-text">
-					<p>&copy; 2026 Mantas "IndomitableWastage" Jurevičius</p>
-				</footer>
 			</div>
+			<script>
+				document.querySelectorAll('.nav-link').forEach(function (a) {
+					var p = a.getAttribute('href');
+					if (location.pathname === p || (p !== '/admin' && location.pathname.indexOf(p + '/') === 0)) {
+						a.setAttribute('aria-current', 'page');
+						a.classList.add('gms-primary-bg');
+					}
+				});
+			</script>
 			<script src="/assets/jsscripts/hamburger.js"></script>
 			<script src="/assets/jsscripts/colour_swap.js"></script>
 			<script src="/assets/jsscripts/limit_notice.js"></script>
+		</body>
+	</html>
+}
+
+// LayoutBare is for the login page: no sidebar, centred content, Palette Swap pill top right.
+templ LayoutBare(title string, content templ.Component) {
+	<!DOCTYPE html>
+	<html lang="en">
+		@pageHead(title)
+		<body>
+			<div id="top" class="flex min-h-screen flex-col gms-content-bg gms-main-text">
+				<div class="flex justify-end px-4 py-3 sm:px-6">
+					<a href="#" id="MColour" class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-dark-bg gms-light-text gms-border-medium gms-primary-hover-bg">
+						<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z"></path></svg>
+						Palette Swap
+					</a>
+				</div>
+				<div class="flex flex-1 items-center justify-center px-4 pb-16">
+					@content
+				</div>
+				<footer class="px-6 py-4 text-center gms-type-small gms-main-text opacity-70">
+					<p>&copy; 2026 Mantas "IndomitableWastage" Jurevičius</p>
+				</footer>
+			</div>
+			<script src="/assets/jsscripts/colour_swap.js"></script>
 		</body>
 	</html>
 }

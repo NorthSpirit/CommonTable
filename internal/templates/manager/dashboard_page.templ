@@ -14,52 +14,33 @@ type DashboardStats struct {
 }
 
 templ dashboardContent(restaurantName string, stats DashboardStats) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<h2 class="text-2xl font-bold gms-main-text mb-6 border-b-2 gms-border-medium pb-4">Welcome, { restaurantName } Manager</h2>
-		<div class="w-full lg:w-[65%] mx-auto">
-			<a href="/manager/orders" class="block gms-dark-bg gms-light-text gms-dashboard-highlight rounded-lg shadow-lg p-6 mb-8 border gms-border-medium transition-all duration-300">
-				<div class="flex items-center justify-between">
-					<div>
-						<p class="text-sm uppercase tracking-wide gms-light-text font-bold">Orders</p>
-						<p class="text-4xl font-bold mt-1">{ formatCount(stats.Orders) }</p>
-					</div>
-					<span class="text-2xl gms-light-text opacity-80">→</span>
-				</div>
-			</a>
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<section class="border gms-border-medium rounded-lg overflow-hidden">
-					<h3 class="text-sm font-bold uppercase tracking-wide px-4 py-2 gms-dark-bg gms-light-text">Menu Content</h3>
-					<div class="divide-y gms-border-medium">
-						@statRow("Menus", stats.Menus, "/manager/menus")
-						@statRow("Food Items", stats.FoodItems, "")
-					</div>
-				</section>
-				<section class="border gms-border-medium rounded-lg overflow-hidden">
-					<h3 class="text-sm font-bold uppercase tracking-wide px-4 py-2 gms-dark-bg gms-light-text">Team</h3>
-					<div class="divide-y gms-border-medium">
-						@statRow("Employees", stats.Employees, "/manager/employees")
-					</div>
-				</section>
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				<p class="gms-type-eyebrow gms-dark-text">{ restaurantName }</p>
+				<h1 class="mt-1 gms-type-page-title gms-main-text">Dashboard</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">A quick look at your restaurant.</p>
+			</header>
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+				@statTile("Orders", stats.Orders, "/manager/orders", "")
+				@statTile("Menus", stats.Menus, "/manager/menus", formatCount(stats.FoodItems)+" food items")
+				@statTile("Employees", stats.Employees, "/manager/employees", "")
 			</div>
 		</div>
 	</main>
 }
 
-templ statRow(label string, count int64, href string) {
-	if href != "" {
-		<a href={ templ.URL(href) } class="flex items-center justify-between px-4 py-3 gms-hover-bg-light">
-			<span class="text-sm">{ label }</span>
-			<span class="flex items-center gap-2">
-				<span class="text-lg font-bold gms-main-text">{ formatCount(count) }</span>
-				<span class="opacity-60">→</span>
-			</span>
-		</a>
-	} else {
-		<div class="flex items-center justify-between px-4 py-3">
-			<span class="text-sm opacity-80">{ label }</span>
-			<span class="text-lg font-bold gms-main-text">{ formatCount(count) }</span>
+templ statTile(label string, count int64, href string, sub string) {
+	<a href={ templ.URL(href) } class="block rounded-xl border gms-border-medium gms-dark-bg gms-light-text gms-dashboard-highlight p-5 shadow-lg transition-all duration-300">
+		<div class="flex items-start justify-between gap-3">
+			<p class="gms-type-eyebrow gms-demo-accent-text">{ label }</p>
+			<span>&rarr;</span>
 		</div>
-	}
+		<p class="mt-2 gms-type-page-title">{ formatCount(count) }</p>
+		if sub != "" {
+			<p class="mt-1 gms-type-small opacity-80">{ sub }</p>
+		}
+	</a>
 }
 
 func formatCount(count int64) string {

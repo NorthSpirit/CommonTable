@@ -33,6 +33,24 @@ func nextStatus(current repository.OrderStatus) (repository.OrderStatus, string)
 	}
 }
 
+// prevStatus is the step back: it lets the chef undo a mis-click.
+// Pending has nothing before it, and delivered/ready orders are not stepped back past ready.
+func prevStatus(current repository.OrderStatus) (repository.OrderStatus, string) {
+	switch current {
+	case repository.OrderStatusPreparing:
+		return repository.OrderStatusPending, "Step Back"
+	case repository.OrderStatusReady:
+		return repository.OrderStatusPreparing, "Step Back"
+	default:
+		return "", ""
+	}
+}
+
+// canCancel: an order can be cancelled by the kitchen only before it is ready.
+func canCancel(current repository.OrderStatus) bool {
+	return current == repository.OrderStatusPending || current == repository.OrderStatusPreparing
+}
+
 func (h *OrdersHandler) buildBoard(r *http.Request) ([]kitchen.KitchenOrderView, error) {
 	claims := claimsFromContext(r.Context())
 
@@ -58,6 +76,20 @@ func (h *OrdersHandler) buildBoard(r *http.Request) ([]kitchen.KitchenOrderView,
 			if item.Notes.Valid {
 				notes = item.Notes.String
 			}
+			// Items added to an order later come as separate rows. The chef only needs the total,
+			// so rows with the same name and the same notes are merged into one line (first seen keeps its place).
+			merged := false
+			for i := range itemViews {
+				if itemViews[i].Name == name && itemViews[i].Notes == notes {
+					itemViews[i].Quantity += item.Quantity
+					merged = true
+					break
+				}
+			}
+			if merged {
+				continue
+			}
+
 			itemViews = append(itemViews, kitchen.KitchenOrderItemView{
 				Name:     name,
 				Quantity: item.Quantity,
@@ -66,6 +98,7 @@ func (h *OrdersHandler) buildBoard(r *http.Request) ([]kitchen.KitchenOrderView,
 		}
 
 		next, label := nextStatus(o.OrderStatus)
+		prev, prevLabel := prevStatus(o.OrderStatus)
 
 		notes := ""
 		if o.Notes.Valid {
@@ -84,6 +117,9 @@ func (h *OrdersHandler) buildBoard(r *http.Request) ([]kitchen.KitchenOrderView,
 			Status:          string(o.OrderStatus),
 			NextStatus:      string(next),
 			NextStatusLabel: label,
+			PrevStatus:      string(prev),
+			PrevStatusLabel: prevLabel,
+			CanCancel:       canCancel(o.OrderStatus),
 			CreatedAt:       helpers.FormatSentAt(o.OrderCreationDate),
 			Notes:           notes,
 			Items:           itemViews,
@@ -121,6 +157,9 @@ type kitchenOrderJSON struct {
 	Status          string            `json:"status"`
 	NextStatus      string            `json:"next_status"`
 	NextStatusLabel string            `json:"next_status_label"`
+	PrevStatus      string            `json:"prev_status"`
+	PrevStatusLabel string            `json:"prev_status_label"`
+	CanCancel       bool              `json:"can_cancel"`
 	CreatedAt       string            `json:"created_at"`
 	Notes           string            `json:"notes"`
 	Items           []kitchenItemJSON `json:"items"`
@@ -147,6 +186,9 @@ func (h *OrdersHandler) Poll(w http.ResponseWriter, r *http.Request) {
 			Status:          v.Status,
 			NextStatus:      v.NextStatus,
 			NextStatusLabel: v.NextStatusLabel,
+			PrevStatus:      v.PrevStatus,
+			PrevStatusLabel: v.PrevStatusLabel,
+			CanCancel:       v.CanCancel,
 			CreatedAt:       v.CreatedAt,
 			Notes:           v.Notes,
 			Items:           items,
@@ -171,6 +213,24 @@ func (h *OrdersHandler) UpdateStatus(w http.ResponseWriter, r *http.Request) {
 	}
 
 	status := repository.OrderStatus(r.FormValue("status"))
+
+	// The order must belong to this kitchen's restaurant, and the change must be
+	// one the board offers: forward one step, back one step, or cancel.
+	claims := claimsFromContext(r.Context())
+	order, err := h.foodOrderService.GetFoodOrder(r.Context(), int32(orderID))
+	if err != nil || order.RestaurantID != claims.RestaurantID {
+		http.Error(w, "order not found", http.StatusNotFound)
+		return
+	}
+	next, _ := nextStatus(order.OrderStatus)
+	prev, _ := prevStatus(order.OrderStatus)
+	allowed := (next != "" && status == next) ||
+		(prev != "" && status == prev) ||
+		(canCancel(order.OrderStatus) && status == repository.OrderStatusCancelled)
+	if !allowed {
+		http.Error(w, "invalid status change", http.StatusBadRequest)
+		return
+	}
 
 	if err := h.foodOrderService.UpdateOrderStatus(r.Context(), int32(orderID), status); err != nil {
 		http.Error(w, "failed to update order status", http.StatusInternalServerError)

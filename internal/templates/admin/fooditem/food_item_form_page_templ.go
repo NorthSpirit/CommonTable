@@ -75,40 +75,40 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"flex-1 px-6 py-4 gms-content-bg gms-main-text\"><div class=\"flex items-center gap-4 mb-6 border-b-2 gms-border-medium pb-4\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text\"><div class=\"w-full\"><header class=\"mb-8 border-b-2 gms-border-medium pb-4\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/menus/"+adminshared.Itoa(menuID), "Back").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = adminshared.BackLink("/admin/restaurants/"+adminshared.Itoa(restaurantID)+"/menus/"+adminshared.Itoa(menuID), "Back to menu").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<h2 class=\"text-2xl font-bold gms-main-text\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<h1 class=\"mt-3 gms-type-page-title gms-main-text\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(itemFormTitle(isEdit))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 29, Col: 27}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 29, Col: 78}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</h2></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</h1><p class=\"mt-1 gms-type-lead gms-main-text opacity-80\">Details, image, allergens, menus and ingredients of this dish.</p></header>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if errorMessage != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<p class=\"mb-4 p-2 rounded bg-red-100 text-red-800 text-sm\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<p class=\"mb-4 rounded-lg bg-red-100 p-3 gms-type-body text-red-800\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(errorMessage)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 33, Col: 77}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 33, Col: 86}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
@@ -132,7 +132,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" enctype=\"multipart/form-data\" class=\"grid grid-cols-1 lg:grid-cols-2 gap-6\"><fieldset class=\"border p-4 rounded-lg gms-border-medium\"><legend class=\"text-lg font-semibold px-2\">Details</legend> <label class=\"block mb-4\"><span class=\"text-sm font-medium mb-1 block\">Name</span> <input type=\"text\" name=\"name\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" enctype=\"multipart/form-data\" class=\"grid grid-cols-1 lg:grid-cols-2 gap-6\"><section class=\"rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg\"><h2 class=\"mb-4 gms-type-heading\">Details</h2><label class=\"block mb-4\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Name</span> <input type=\"text\" name=\"name\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -145,7 +145,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" maxlength=\"255\" required class=\"p-2 border gms-border-medium rounded-md w-full\"></label> <label class=\"block mb-4\"><span class=\"text-sm font-medium mb-1 block\">Name (Alt Language)</span> <input type=\"text\" name=\"name_alt\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" maxlength=\"255\" required class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <label class=\"block mb-4\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Name (Alt Language)</span> <input type=\"text\" name=\"name_alt\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -158,59 +158,59 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" maxlength=\"255\" class=\"p-2 border gms-border-medium rounded-md w-full\"></label> <label class=\"block mb-4\"><span class=\"text-sm font-medium mb-1 block\">Description</span> <textarea name=\"description\" rows=\"3\" class=\"p-2 border gms-border-medium rounded-md w-full\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" maxlength=\"255\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <label class=\"block mb-4\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Description</span> <textarea name=\"description\" rows=\"3\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(item.Description)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 48, Col: 116}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 48, Col: 136}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</textarea></label> <label class=\"block mb-4\"><span class=\"text-sm font-medium mb-1 block\">Description (Alt Language)</span> <textarea name=\"description_alt\" rows=\"3\" class=\"p-2 border gms-border-medium rounded-md w-full\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</textarea></label> <label class=\"block mb-4\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Description (Alt Language)</span> <textarea name=\"description_alt\" rows=\"3\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(item.DescriptionAlt)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 52, Col: 123}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 52, Col: 143}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</textarea></label> <label class=\"block mb-4\"><span class=\"text-sm font-medium mb-1 block\">Instructions / Preparation Notes</span> <textarea name=\"instructions\" rows=\"3\" class=\"p-2 border gms-border-medium rounded-md w-full\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</textarea></label> <label class=\"block mb-4\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Instructions / Preparation Notes</span> <textarea name=\"instructions\" rows=\"3\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var10 string
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(item.Instructions)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 56, Col: 118}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 56, Col: 138}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</textarea></label> <label class=\"block mb-4\"><span class=\"text-sm font-medium mb-1 block\">Instructions (Alt Language)</span> <textarea name=\"instructions_alt\" rows=\"3\" class=\"p-2 border gms-border-medium rounded-md w-full\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</textarea></label> <label class=\"block mb-4\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Instructions (Alt Language)</span> <textarea name=\"instructions_alt\" rows=\"3\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
 		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(item.InstructionsAlt)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 60, Col: 125}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 60, Col: 145}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</textarea></label><div class=\"grid grid-cols-2 gap-4 mb-4\"><label class=\"block\"><span class=\"text-sm font-medium mb-1 block\">Price (€)</span> <input type=\"number\" step=\"0.01\" min=\"0\" max=\"100000\" name=\"price\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</textarea></label><div class=\"grid grid-cols-2 gap-4 mb-4\"><label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Price (€)</span> <input type=\"number\" step=\"0.01\" min=\"0\" max=\"100000\" name=\"price\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -223,7 +223,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" required class=\"p-2 border gms-border-medium rounded-md w-full\"></label> <label class=\"block\"><span class=\"text-sm font-medium mb-1 block\">Prep Time (mins)</span> <input type=\"number\" min=\"0\" max=\"1000\" name=\"prep_time_mins\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" required class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Prep Time (mins)</span> <input type=\"number\" min=\"0\" max=\"1000\" name=\"prep_time_mins\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -236,7 +236,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" class=\"p-2 border gms-border-medium rounded-md w-full\"></label></div><label class=\"flex items-center gap-2\"><input type=\"checkbox\" name=\"is_available\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label></div><label class=\"flex items-center gap-2\"><input type=\"checkbox\" name=\"is_available\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -246,7 +246,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "> <span class=\"text-sm font-medium\">Available on menu</span></label></fieldset><fieldset class=\"border p-4 rounded-lg gms-border-medium\"><legend class=\"text-lg font-semibold px-2\">Image</legend> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "> <span class=\"gms-type-label\">Available on menu</span></label></section><section class=\"rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg\"><h2 class=\"mb-4 gms-type-heading\">Image</h2>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -303,7 +303,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\"><p class=\"text-sm italic opacity-70\">No image set.</p></div><label class=\"block mb-6\"><span class=\"text-sm font-medium mb-1 block\">Replace Image</span> <input type=\"file\" name=\"image\" data-preview-target=\"item-image-preview\" accept=\".jpg,.jpeg,.png,.webp\" class=\"p-2 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text\"></label><h4 class=\"text-md font-semibold mb-2\">Allergens</h4><div class=\"grid grid-cols-2 gap-1 mb-4 max-h-48 overflow-y-auto border gms-border-medium rounded p-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\"><p class=\"gms-type-note opacity-80\">No image set.</p></div><label class=\"block mb-6\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Replace Image</span> <input type=\"file\" name=\"image\" data-preview-target=\"item-image-preview\" accept=\".jpg,.jpeg,.png,.webp\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label><h3 class=\"mb-2 gms-type-strong\">Allergens</h3><div class=\"grid grid-cols-2 gap-1 mb-4 max-h-48 overflow-y-auto rounded-lg border gms-border-medium p-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -331,14 +331,14 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "> <span class=\"text-sm\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "> <span class=\"gms-type-body\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var20 string
 			templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(allergen.Name)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 92, Col: 44}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 92, Col: 50}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
 			if templ_7745c5c3_Err != nil {
@@ -349,7 +349,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</div><h4 class=\"text-md font-semibold mb-2\">Menus</h4><div class=\"grid grid-cols-2 gap-1\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</div><h3 class=\"mb-2 gms-type-strong\">Menus</h3><div class=\"grid grid-cols-2 gap-1\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -377,14 +377,14 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "> <span class=\"text-sm\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "> <span class=\"gms-type-body\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var22 string
 			templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(menu.Name)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 101, Col: 40}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/admin/fooditem/food_item_form_page.templ`, Line: 101, Col: 46}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
 			if templ_7745c5c3_Err != nil {
@@ -400,17 +400,17 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 			return templ_7745c5c3_Err
 		}
 		if !isEdit {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<p class=\"text-xs opacity-70 mt-2\">Save the item first, then edit it to assign allergens, menus, and ingredients.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<p class=\"mt-2 gms-type-small opacity-80\">Save the item first, then edit it to assign allergens, menus, and ingredients.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</fieldset>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if isEdit {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<fieldset class=\"border p-4 rounded-lg gms-border-medium lg:col-span-2\"><legend class=\"text-lg font-semibold px-2\">Ingredients</legend><div class=\"max-h-64 overflow-y-auto mb-4\"><table class=\"w-full text-sm\"><thead><tr class=\"border-b-2 gms-border-medium\"><th class=\"text-left p-2\">Ingredient</th><th class=\"text-left p-2 w-32\">Amount</th><th class=\"text-left p-2 w-40\">Measurement</th><th class=\"p-2 w-24\"></th></tr></thead> <tbody id=\"ingredient-tbody\" class=\"divide-y gms-border-medium\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<section class=\"rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg lg:col-span-2\"><h2 class=\"mb-4 gms-type-heading\">Ingredients</h2><div class=\"max-h-64 overflow-y-auto mb-4\"><table class=\"w-full gms-type-body\"><thead><tr class=\"border-b-2 gms-border-medium gms-type-label\"><th class=\"text-left p-2\">Ingredient</th><th class=\"text-left p-2 w-32\">Amount</th><th class=\"text-left p-2 w-40\">Measurement</th><th class=\"p-2 w-24\"></th></tr></thead> <tbody id=\"ingredient-tbody\" class=\"divide-y gms-border-medium\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -454,7 +454,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "\" class=\"p-2 border gms-border-medium rounded-md w-full\"></td><td class=\"p-2\"><input type=\"text\" name=\"ingredient_measurement\" value=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></td><td class=\"p-2\"><input type=\"text\" name=\"ingredient_measurement\" value=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -467,7 +467,7 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "\" class=\"p-2 border gms-border-medium rounded-md w-full\"></td><td class=\"p-2\"><button type=\"submit\" name=\"remove_ingredient\" value=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></td><td class=\"p-2\"><button type=\"submit\" name=\"remove_ingredient\" value=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -480,12 +480,12 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "\" formnovalidate class=\"w-full px-2 py-1 text-xs font-bold rounded-md gms-btn-clear border gms-border-medium\">Remove</button></td></tr>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "\" formnovalidate class=\"w-full cursor-pointer rounded-lg border px-2 py-1 gms-type-bold shadow-md gms-btn-clear gms-border-medium\">Remove</button></td></tr>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "</tbody><tfoot><tr class=\"border-t-2 gms-border-medium\"><td class=\"p-2\"><select name=\"new_ingredient_id\" class=\"p-2 border gms-border-medium rounded-md w-full\"><option value=\"\">-- Add ingredient --</option> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "</tbody><tfoot><tr class=\"border-t-2 gms-border-medium\"><td class=\"p-2\"><select name=\"new_ingredient_id\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"><option value=\"\">-- Add ingredient --</option> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -521,12 +521,12 @@ func foodItemFormContent(restaurantID int32, menuID int32, isEdit bool, item adm
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</select></td><td class=\"p-2\"><input type=\"number\" step=\"0.01\" min=\"0\" name=\"new_ingredient_amount\" class=\"p-2 border gms-border-medium rounded-md w-full\"></td><td class=\"p-2\"><input type=\"text\" name=\"new_ingredient_measurement\" placeholder=\"e.g. g, ml, pcs\" class=\"p-2 border gms-border-medium rounded-md w-full\"></td><td class=\"p-2\"><button type=\"submit\" name=\"add_ingredient\" value=\"1\" formnovalidate class=\"w-full px-2 py-1 text-xs font-bold rounded-md gms-btn-submit border gms-border-medium\">Add</button></td></tr></tfoot></table></div><p class=\"text-xs opacity-70\">Adding or removing an ingredient saves immediately and reloads this form.</p></fieldset>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</select></td><td class=\"p-2\"><input type=\"number\" step=\"0.01\" min=\"0\" name=\"new_ingredient_amount\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></td><td class=\"p-2\"><input type=\"text\" name=\"new_ingredient_measurement\" placeholder=\"e.g. g, ml, pcs\" class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></td><td class=\"p-2\"><button type=\"submit\" name=\"add_ingredient\" value=\"1\" formnovalidate class=\"w-full cursor-pointer rounded-lg border px-2 py-1 gms-type-bold shadow-md gms-btn-submit gms-border-medium\">Add</button></td></tr></tfoot></table></div><p class=\"gms-type-small opacity-80\">Adding or removing an ingredient saves immediately and reloads this form.</p></section>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "<div class=\"lg:col-span-2 flex justify-end\"><input type=\"submit\" value=\"Save\" class=\"px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium\"></div></form></main><script src=\"/assets/jsscripts/image_preview.js\"></script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "<div class=\"lg:col-span-2 flex justify-end\"><input type=\"submit\" value=\"Save\" class=\"cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium\"></div></form></div></main><script src=\"/assets/jsscripts/image_preview.js\"></script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

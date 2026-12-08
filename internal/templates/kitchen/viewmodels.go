@@ -13,6 +13,9 @@ type KitchenOrderView struct {
 	Status          string
 	NextStatus      string
 	NextStatusLabel string
+	PrevStatus      string
+	PrevStatusLabel string
+	CanCancel       bool
 	CreatedAt       string
 	Notes           string
 	Items           []KitchenOrderItemView

@@ -1,59 +1,58 @@
 package manager
 
 templ OrdersPage(restaurantName string, employeeName string, orders []OrderListItemView) {
-	@Layout(restaurantName+" - Orders", employeeName, ordersPageContent(orders))
+	@Layout(restaurantName+" - Orders", employeeName, ordersPageContent(restaurantName, orders))
 }
 
-templ ordersPageContent(orders []OrderListItemView) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex justify-between items-center mb-6 border-b-2 gms-border-medium pb-4">
-			<h2 class="text-2xl font-bold gms-main-text">Orders</h2>
-			<div class="flex gap-4">
-				<a href="/manager/orders/online" class="inline-flex items-center px-4 py-2 font-bold rounded-lg shadow-md gms-btn-submit border gms-border-medium">
-					Online Orders
-				</a>
-				<a href="/manager/orders/new" class="inline-flex items-center px-4 py-2 font-bold rounded-lg shadow-md gms-btn-submit border gms-border-medium">
-					+ New Order
-				</a>
+templ ordersPageContent(restaurantName string, orders []OrderListItemView) {
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 gms-border-medium pb-4">
+				<div>
+					<p class="gms-type-eyebrow gms-dark-text">{ restaurantName }</p>
+					<h1 class="mt-1 gms-type-page-title gms-main-text">Orders</h1>
+					<p class="mt-1 gms-type-lead gms-main-text opacity-80">Every order placed at this restaurant.</p>
+				</div>
+				<div class="flex flex-wrap gap-2">
+					<a href="/manager/orders/online" class="inline-flex items-center rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">Online Orders</a>
+					<a href="/manager/orders/new" class="inline-flex items-center rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">+ New Order</a>
+				</div>
+			</header>
+			<div class="overflow-x-auto rounded-xl border gms-border-medium shadow-lg">
+				<table class="w-full whitespace-nowrap gms-type-body">
+					<thead>
+						<tr class="gms-dark-bg gms-light-text gms-type-label">
+							<th class="p-3 text-left">ID</th>
+							<th class="p-3 text-left">Order #</th>
+							<th class="p-3 text-left">Table</th>
+							<th class="p-3 text-left">Waiter</th>
+							<th class="p-3 text-left">Status</th>
+							<th class="w-px p-3 text-left">Created</th>
+							<th class="w-px p-3"></th>
+						</tr>
+					</thead>
+					<tbody class="divide-y gms-border-medium">
+						for _, o := range orders {
+							<tr>
+								<td class="p-3 gms-type-small opacity-60">#{ itoa(o.ID) }</td>
+								<td class="p-3">{ itoa(o.OrderNumber) }</td>
+								<td class="p-3">{ formatTableNumber(o.TableNumber) }</td>
+								<td class="p-3">{ o.WaiterName }</td>
+								<td class="p-3 gms-type-badge uppercase">{ o.Status }</td>
+								<td class="p-3">{ o.CreatedAt }</td>
+								<td class="p-3">
+									<a href={ templ.URL("/manager/orders/" + itoa(o.ID)) } class="block w-28 text-center rounded-lg border px-3 py-1 gms-type-bold shadow-md gms-btn-submit gms-border-medium">View</a>
+								</td>
+							</tr>
+						}
+						if len(orders) == 0 {
+							<tr>
+								<td colspan="7" class="p-10 text-center gms-type-note">No orders yet.</td>
+							</tr>
+						}
+					</tbody>
+				</table>
 			</div>
-		</div>
-
-		<div class="border gms-border-medium rounded-lg overflow-hidden">
-			<table class="w-full text-sm whitespace-nowrap">
-				<thead>
-					<tr class="gms-dark-bg gms-light-text">
-						<th class="text-left p-2">ID</th>
-						<th class="text-left p-2">Order #</th>
-						<th class="text-left p-2">Table</th>
-						<th class="text-left p-2">Waiter</th>
-						<th class="text-left p-2">Status</th>
-						<th class="text-left p-2 w-px">Created</th>
-						<th class="p-2 w-px"></th>
-					</tr>
-				</thead>
-				<tbody class="divide-y gms-border-medium">
-					for _, o := range orders {
-						<tr>
-							<td class="p-2 opacity-60 text-xs">#{ itoa(o.ID) }</td>
-							<td class="p-2">{ itoa(o.OrderNumber) }</td>
-							<td class="p-2">{ formatTableNumber(o.TableNumber) }</td>
-							<td class="p-2">{ o.WaiterName }</td>
-							<td class="p-2 uppercase text-xs font-bold">{ o.Status }</td>
-							<td class="p-2">{ o.CreatedAt }</td>
-							<td class="px-4 py-[5px]">
-								<a href={ templ.URL("/manager/orders/" + itoa(o.ID)) } class="block w-32 text-center py-1 text-xs font-bold rounded-md shadow gms-btn-submit border gms-border-medium">
-									View
-								</a>
-							</td>
-						</tr>
-					}
-					if len(orders) == 0 {
-						<tr>
-							<td colspan="7" class="p-4 text-center italic opacity-70">No orders yet.</td>
-						</tr>
-					}
-				</tbody>
-			</table>
 		</div>
 	</main>
 }

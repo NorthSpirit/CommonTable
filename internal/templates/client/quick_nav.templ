@@ -5,24 +5,18 @@ import (
 	"CommonTable/internal/templates/shared"
 )
 
-templ QuickNav(items []shared.QuickNavItemView, locale string) {
+// Quick menu: popular dishes, shown in the sidebar.
+templ QuickNav(items []shared.QuickNavItemView, activeItemID int32, locale string) {
 	if len(items) > 0 {
-		<div class="mb-6">
-			<h3 class="text-lg font-semibold mb-2 gms-main-text">Popular Items</h3>
-			<div class="flex flex-row flex-nowrap gap-3 overflow-x-auto pb-2">
-				for _, item := range items {
-					<a href={ templ.URL(helpers.WithLang("/items/"+helpers.Itoa(item.ID), locale)) } class="shrink-0 w-32 block gms-hover-bg-light border gms-border-medium rounded-lg shadow overflow-hidden">
-						<div class="h-20 w-full bg-gray-200 flex items-center justify-center">
-							if item.ImageURL != "" {
-								<img src={ item.ImageURL } alt={ item.Name } class="h-full w-full object-cover"/>
-							} else {
-								<div class="text-gray-500 text-xs italic">No Image</div>
-							}
-						</div>
-						<p class="text-xs text-center gms-main-text p-1 truncate">{ item.Name }</p>
+		<p class="mb-2 px-3 gms-type-eyebrow gms-demo-accent-text">Popular Items</p>
+		<ul class="max-h-48 space-y-1 overflow-y-auto lg:max-h-none">
+			for _, item := range items {
+				<li>
+					<a href={ templ.URL(helpers.WithLang("/items/"+helpers.Itoa(item.ID), locale)) } class={ "flex items-center rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg", templ.KV("gms-primary-bg", item.ID == activeItemID) }>
+						<span class="block truncate">{ item.Name }</span>
 					</a>
-				}
-			</div>
-		</div>
+				</li>
+			}
+		</ul>
 	}
 }

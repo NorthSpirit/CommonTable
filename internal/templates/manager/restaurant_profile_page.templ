@@ -5,77 +5,83 @@ templ RestaurantProfilePage(employeeName string, restaurant RestaurantProfileVie
 }
 
 templ restaurantProfileContent(restaurant RestaurantProfileView, errorMessage string, successMessage string) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex items-center justify-between mb-6 border-b-2 gms-border-medium pb-4">
-			<h2 class="text-2xl font-bold gms-main-text">Restaurant Profile</h2>
-			<a href="/manager/api-keys" class="px-4 py-2 font-bold rounded-lg shadow-md gms-btn-submit border gms-border-medium">API Keys</a>
-		</div>
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 gms-border-medium pb-4">
+				<div>
+					<p class="gms-type-eyebrow gms-dark-text">{ restaurant.Name }</p>
+					<h1 class="mt-1 gms-type-page-title gms-main-text">Restaurant Profile</h1>
+					<p class="mt-1 gms-type-lead gms-main-text opacity-80">Contact details, logo and description shown to customers.</p>
+				</div>
+				<a href="/manager/api-keys" class="inline-flex items-center rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">API Keys</a>
+			</header>
 
 		if errorMessage != "" {
-			<p class="mb-4 p-2 rounded bg-red-100 text-red-800 text-sm">{ errorMessage }</p>
+			<p class="mb-4 rounded-lg bg-red-100 p-3 gms-type-body text-red-800">{ errorMessage }</p>
 		}
 		if successMessage != "" {
-			<p class="mb-4 p-2 rounded bg-green-100 text-green-800 text-sm">{ successMessage }</p>
+			<p class="mb-4 rounded-lg bg-green-100 p-3 gms-type-body text-green-800">{ successMessage }</p>
 		}
 
 		<form method="POST" action="/manager/profile" enctype="multipart/form-data" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Details</legend>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Details</h2>
 
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Name</span>
-					<input type="text" name="name" value={ restaurant.Name } maxlength="255" required class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Name</span>
+					<input type="text" name="name" value={ restaurant.Name } maxlength="255" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Address</span>
-					<input type="text" name="address" value={ restaurant.Address } class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Address</span>
+					<input type="text" name="address" value={ restaurant.Address } class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Phone</span>
-					<input type="text" name="phone" value={ restaurant.Phone } maxlength="30" class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Phone</span>
+					<input type="text" name="phone" value={ restaurant.Phone } maxlength="30" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Email</span>
-					<input type="email" name="email" value={ restaurant.Email } maxlength="254" class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Email</span>
+					<input type="email" name="email" value={ restaurant.Email } maxlength="254" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 
 				<label class="block">
-					<span class="text-sm font-medium mb-1 block">New Login Password (leave blank to keep current)</span>
-					<input type="password" name="password" maxlength="72" class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">New Login Password (leave blank to keep current)</span>
+					<input type="password" name="password" maxlength="72" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
-			</fieldset>
+			</section>
 
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Logo &amp; Description</legend>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Logo &amp; Description</h2>
 
 				<img id="logo-preview" src={ restaurant.LogoURL } alt="Restaurant logo preview" class={ "h-32 w-full object-contain rounded border gms-border-medium mb-4", templ.KV("hidden", restaurant.LogoURL == "") }/>
 				<div id="logo-preview-placeholder" class={ "h-32 w-full flex items-center justify-center rounded border gms-border-medium mb-4", templ.KV("hidden", restaurant.LogoURL != "") }>
-					<p class="text-sm italic opacity-70">No logo set.</p>
+					<p class="gms-type-note opacity-80">No logo set.</p>
 				</div>
 
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Replace Logo</span>
-					<input type="file" name="logo" data-preview-target="logo-preview" accept=".jpg,.jpeg,.png,.webp" class="p-2 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Replace Logo</span>
+					<input type="file" name="logo" data-preview-target="logo-preview" accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Description</span>
-					<textarea name="description" rows="3" class="p-2 border gms-border-medium rounded-md w-full">{ restaurant.Description }</textarea>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Description</span>
+					<textarea name="description" rows="3" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">{ restaurant.Description }</textarea>
 				</label>
 
 				<label class="block">
-					<span class="text-sm font-medium mb-1 block">Description (Alt Language)</span>
-					<textarea name="description_alt" rows="3" class="p-2 border gms-border-medium rounded-md w-full">{ restaurant.DescriptionAlt }</textarea>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Description (Alt Language)</span>
+					<textarea name="description_alt" rows="3" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">{ restaurant.DescriptionAlt }</textarea>
 				</label>
-			</fieldset>
+			</section>
 
 			<div class="lg:col-span-2 flex justify-end">
-				<input type="submit" value="Save" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium"/>
+				<input type="submit" value="Save" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium"/>
 			</div>
 		</form>
+		</div>
 	</main>
 
 	<script src="/assets/jsscripts/image_preview.js"></script>

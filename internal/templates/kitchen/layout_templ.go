@@ -8,6 +8,9 @@ package kitchen
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
+// Layout has two faces. With no employee name (the login pages) it is a bare, centred
+// page with the Palette Swap pill. With a name (the board) it is a wall display: a slim
+// top bar and the whole screen for the order cards. The board has no sidebar on purpose.
 func Layout(employeeName string, content templ.Component) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -29,38 +32,51 @@ func Layout(employeeName string, content templ.Component) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><title>CommonTable Kitchen Board</title><meta charset=\"utf-8\"><link rel=\"icon\" type=\"image/png\" href=\"/assets/images/favicon.png\"><script src=\"https://cdn.tailwindcss.com\"></script><link id=\"themeCSS\" rel=\"stylesheet\" href=\"/assets/css/CTStyleMain.css\"><link id=\"themeCSSAlt\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAlt.css\" disabled><link id=\"themeCSSAltClean\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAltClean.css\" disabled><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>\r\n\t\t\t\thtml, body { height: 100%; }\r\n\t\t\t\t:root { font-family: 'Lora', serif; }\r\n\t\t\t\ta { color: inherit; }\r\n\t\t\t</style></head><body><div class=\"min-h-screen flex flex-col gms-dark-bg\"><header class=\"gms-dark-bg gms-light-text p-2 shadow-md\"><div class=\"container mx-auto text-center\"><h1 class=\"gms-title-text lg:text-3xl sm:text-2xl font-bold mb-1\">CommonTable Kitchen</h1><p class=\"text-sm gms-demo-accent-text\">Kitchen Board</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><title>CommonTable Kitchen Board</title><meta charset=\"utf-8\"><link rel=\"icon\" type=\"image/png\" href=\"/assets/images/favicon.png\"><script src=\"https://cdn.tailwindcss.com\"></script><link rel=\"stylesheet\" href=\"/assets/css/CTTypography.css\"><link id=\"themeCSS\" rel=\"stylesheet\" href=\"/assets/css/CTStyleMain.css\"><link id=\"themeCSSAlt\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAlt.css\" disabled><link id=\"themeCSSAltClean\" rel=\"stylesheet\" href=\"/assets/css/CTStyleAltClean.css\" disabled><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>\n\t\t\t\thtml, body { height: 100%; }\n\t\t\t</style></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		if employeeName != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<p class=\"text-xs opacity-80 mt-1\">Logged in as ")
+		if employeeName == "" {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div id=\"top\" class=\"flex min-h-screen flex-col gms-content-bg gms-main-text\"><div class=\"flex justify-end px-4 py-3 sm:px-6\"><a href=\"#\" id=\"MColour\" class=\"inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-dark-bg gms-light-text gms-border-medium gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z\"></path></svg> Palette Swap</a></div><div class=\"flex flex-1 items-center justify-center px-4 pb-16\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = content.Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div><footer class=\"px-6 py-4 text-center gms-type-small gms-main-text opacity-70\"><p>&copy; 2026 Mantas \"IndomitableWastage\" Jurevičius</p></footer></div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div id=\"top\" class=\"flex min-h-screen flex-col gms-content-bg gms-main-text\"><div class=\"sticky top-0 z-50 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 gms-dark-bg gms-light-text shadow-lg\"><div class=\"flex items-center gap-3\"><img src=\"/assets/images/favicon.png\" alt=\"CommonTable\" class=\"h-12 w-12 object-contain\"> <span><span class=\"block gms-type-brand gms-light-text\">CommonTable</span> <span class=\"block gms-type-small gms-demo-accent-text\">Kitchen Board - ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var2 string
 			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(employeeName)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/kitchen/layout.templ`, Line: 28, Col: 69}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/kitchen/layout.templ`, Line: 46, Col: 94}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</span></span></div><div class=\"flex items-center gap-2\"><a href=\"#\" id=\"MColour\" class=\"inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-dark-bg gms-light-text gms-border-medium gms-primary-hover-bg\"><svg class=\"h-5 w-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .1-2.1 1.3-2.1H16.5a4.5 4.5 0 0 0 4.5-4.5C21 7.7 17 3 12 3z\"></path></svg> Palette Swap</a> <a href=\"/kitchen/logout\" class=\"inline-flex items-center rounded-lg border px-3 py-1.5 gms-type-strong shadow-md gms-btn-clear gms-border-medium\">Logout</a></div></div><div class=\"flex flex-1 flex-col\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = content.Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div><footer class=\"px-6 py-4 text-center gms-type-small gms-main-text opacity-70\"><p>&copy; 2026 Mantas \"IndomitableWastage\" Jurevičius</p></footer></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div></header><nav class=\"border-y-2 gms-border-dark uppercase font-bold sticky top-0 z-50 flex flex-col md:flex-row md:justify-center gms-content-bg\"><div class=\"md:hidden w-full\"><button id=\"menu-toggle\" class=\"px-4 py-1 w-full flex items-center justify-between gms-main-text gms-hover-bg-light rounded\"><div class=\"flex items-center space-x-2\"><svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h16\"></path></svg> <span class=\"text-base font-bold tracking-wider\">Menu</span></div></button></div><ul id=\"menu-items\" class=\"hidden md:flex list-none m-0 w-full flex-col md:flex-row md:justify-center md:items-stretch text-center\"><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"#\" id=\"MColour\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Palette Swap</a></li><li class=\"border gms-border-medium w-full md:flex-1\"><a href=\"/kitchen/logout\" class=\"block py-1 text-center gms-content-bg gms-main-text gms-hover-bg-light\">Logout</a></li></ul></nav><div class=\"flex flex-col flex-1\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = content.Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div><footer class=\"gms-dark-bg gms-light-text p-4 text-center gms-accent-text\"><p>&copy; 2026 Mantas \"IndomitableWastage\" Jurevičius</p></footer></div><script src=\"/assets/jsscripts/hamburger.js\"></script><script src=\"/assets/jsscripts/colour_swap.js\"></script></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<script src=\"/assets/jsscripts/colour_swap.js\"></script></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

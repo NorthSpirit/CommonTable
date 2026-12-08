@@ -69,9 +69,15 @@ func (h *MenuHandler) Items(w http.ResponseWriter, r *http.Request) {
 		views = append(views, toMenuItemView(item))
 	}
 
+	quickNav, err := loadQuickNav(r.Context(), h.foodItemService, menu.RestaurantID, locale)
+	if err != nil {
+		renderServerError(w, r)
+		return
+	}
+
 	branding := toBrandingView(restaurant)
 
-	if err := client.MenuItemsPage(locale, branding, menu.RestaurantID, menu.Name, views).Render(r.Context(), w); err != nil {
+	if err := client.MenuItemsPage(locale, branding, quickNav, menu.RestaurantID, menu.Name, views).Render(r.Context(), w); err != nil {
 		renderServerError(w, r)
 	}
 }

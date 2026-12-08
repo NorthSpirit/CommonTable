@@ -1,44 +1,52 @@
 package chef
 
 templ ProfilePage(employeeName string, email string, phone string, successMessage string, errorMessage string) {
-	@Layout("My Profile", employeeName, profilePageContent(email, phone, successMessage, errorMessage))
+	@Layout("My Profile", employeeName, profilePageContent(employeeName, email, phone, successMessage, errorMessage))
 }
 
-templ profilePageContent(email string, phone string, successMessage string, errorMessage string) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<h2 class="text-2xl font-bold gms-main-text mb-6 border-b-2 gms-border-medium pb-4">My Profile</h2>
-		if successMessage != "" {
-			<p class="mb-4 p-2 rounded bg-green-100 text-green-800 text-sm w-full lg:w-[65%] mx-auto">{ successMessage }</p>
-		}
-		if errorMessage != "" {
-			<p class="mb-4 p-2 rounded bg-red-100 text-red-800 text-sm w-full lg:w-[65%] mx-auto">{ errorMessage }</p>
-		}
-		<form method="POST" action="/chef/profile" class="w-full lg:w-[65%] mx-auto space-y-4">
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Contact Details</legend>
-				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Email</span>
-					<input type="email" name="email" value={ email } maxlength="254" class="p-2 border gms-border-medium rounded-md w-full"/>
-				</label>
-				<label class="block">
-					<span class="text-sm font-medium mb-1 block">Phone</span>
-					<input type="text" name="phone_number" value={ phone } maxlength="30" class="p-2 border gms-border-medium rounded-md w-full"/>
-				</label>
-			</fieldset>
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Change PIN</legend>
-				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">New PIN (leave blank to keep current)</span>
-					<input type="password" name="new_pin" maxlength="72" class="p-2 border gms-border-medium rounded-md w-full"/>
-				</label>
-				<label class="block">
-					<span class="text-sm font-medium mb-1 block">Confirm New PIN</span>
-					<input type="password" name="new_pin_confirm" maxlength="72" class="p-2 border gms-border-medium rounded-md w-full"/>
-				</label>
-			</fieldset>
-			<div class="flex justify-end">
-				<input type="submit" value="Save" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium"/>
-			</div>
-		</form>
+templ profilePageContent(employeeName string, email string, phone string, successMessage string, errorMessage string) {
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				<p class="gms-type-eyebrow gms-dark-text">{ employeeName }</p>
+				<h1 class="mt-1 gms-type-page-title gms-main-text">My Profile</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Update your contact details or change your PIN.</p>
+			</header>
+			if successMessage != "" {
+				<p class="mb-4 rounded-lg bg-green-100 p-3 gms-type-body text-green-800">{ successMessage }</p>
+			}
+			if errorMessage != "" {
+				<p class="mb-4 rounded-lg bg-red-100 p-3 gms-type-body text-red-800">{ errorMessage }</p>
+			}
+			<form method="POST" action="/chef/profile" class="space-y-6">
+				<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+					<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+						<h2 class="mb-4 gms-type-heading">Contact Details</h2>
+						<label class="mb-4 block">
+							<span class="mb-1 block gms-type-label gms-demo-accent-text">Email</span>
+							<input type="email" name="email" value={ email } maxlength="254" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+						</label>
+						<label class="block">
+							<span class="mb-1 block gms-type-label gms-demo-accent-text">Phone</span>
+							<input type="text" name="phone_number" value={ phone } maxlength="30" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+						</label>
+					</section>
+					<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+						<h2 class="mb-4 gms-type-heading">Change PIN</h2>
+						<label class="mb-4 block">
+							<span class="mb-1 block gms-type-label gms-demo-accent-text">New PIN (leave blank to keep current)</span>
+							<input type="password" name="new_pin" maxlength="72" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+						</label>
+						<label class="block">
+							<span class="mb-1 block gms-type-label gms-demo-accent-text">Confirm New PIN</span>
+							<input type="password" name="new_pin_confirm" maxlength="72" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+						</label>
+					</section>
+				</div>
+				<div class="flex justify-end">
+					<input type="submit" value="Save" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium"/>
+				</div>
+			</form>
+		</div>
 	</main>
 }

@@ -1,111 +1,132 @@
 /*
  * =========================================================
- * Grand Menu Service – Alt Colour Scheme CSS
+ * Grand Menu Service – Strong Brand Colour Scheme CSS ("Main Unapologetic")
  * =========================================================
  */
 
 /* ------------------ Background Colors ------------------ */
 
 .gms-primary-bg {
-    background-color: #67bd52;
+    background-color: #A8681A;
 }
 
 .gms-dark-bg {
-    background-color: #af7e5d;
+    background-color: #6E3F1F;
 }
 
 .gms-content-bg {
-    background-color: #ebd9ce;
-}
-
-.gms-border-very-dark {
-    border-color: #553607;
+    background-color: #daae90;
 }
 
 /* ------------------ Text Colors ------------------ */
 .gms-light-text {
-    color: #412009;
+    color: #ffffff;
 }
 
 .gms-dark-text {
-    color: #251103;
+    color: #6E3F1F;
 }
 
 .gms-main-text {
-    color: #412009;
+    color: #533205;
 }
 
 .gms-title-text {
-    color: #382005;
+    color: #533205;
 }
 
-@media (max-width: 640px) {
-    .gms-title-text {
-        color: #0e520e;
-        text-shadow: none;
-    }
+.gms-accent-text {
+    color: #52D332;
 }
 
-.gms-accent-text,
-.gms-accent-hover-text,
-.gms-accent-hover-text:hover,
+.gms-accent-hover-text {
+    color: #52D332;
+}
+
+.gms-accent-hover-text:hover {
+    color: #A6E58F;
+}
+
 .gms-demo-accent-text {
-    color: #412009;
+    color: #94df7e;
 }
 
 
 /* ------------------ Hover Backgrounds ------------------ */
 .gms-hover-bg-light:hover {
-    background-color: #87e96f;
+    background-color: #c9e629;
 }
 
 .gms-primary-hover-bg:hover {
-    background-color: #87e96f;
+    background-color: #2B8434;
 }
 
 /* ------------------ Borders ------------------ */
-.gms-border-dark,
-.gms-border-medium {
-    border-color: #af7e5d;
+.gms-border-dark {
+    border-color: #6E3F1F;
 }
 
+.gms-border-medium {
+    border-color: #533205;
+}
+
+.gms-border-very-dark {
+    border-color: #2a1a03;
+}
 
 /* ------------------ Buttons ------------------ */
 .gms-btn-clear {
-    background-color: #fc7248;
-    color: #ffffff;
+    background-color: #f5a261;
+    color: #533205;
     transition: all 0.3s ease;
 }
 
 .gms-btn-clear:hover {
-    background: radial-gradient(circle at center, #ffd000 0%, #FD1010 100%);
-    border-color: #000000;
-    color: #000000;
-    transform: translateY(2px);
-    box-shadow: 15px 15px 5px -5px #FD1010,
-    -15px -15px 5px -5px #ffd000;
+    background-color: #e12626;
+    color: #ffffff;
+    transform: translateY(1px);
+    box-shadow: 0 0 16px #e12626;
 }
 
 .gms-btn-submit {
-    background-color: #52D332;
-    color: #ffffff;
+    background-color: #347123;
+    color: #E8F8DE;
     transition: all 0.3s ease;
 }
 
 .gms-btn-submit:hover {
-    background: radial-gradient(circle at center, #0044ff 0%, #33ff00 100%);
-    border-color: #000000;
-    color: #000000;
-    transform: translateY(2px);
-    box-shadow: 15px 15px 5px -5px #33ff00,
-    -15px -15px 5px -5px #0044ff;
+    background-color: #52D332;
+    color: #2a1a03;
+    transform: translateY(1px);
+    box-shadow: 0 0 16px #52D332;
 }
 
 .gms-dashboard-highlight:hover {
-    background: radial-gradient(circle at center, #0044ff 0%, #33ff00 100%);
-    border-color: #000000;
-    color: #000000;
-    transform: translateY(2px);
-    box-shadow: 15px 15px 5px -5px #33ff00,
-    -15px -15px 5px -5px #0044ff;
+    background-color: #8A5A33;
+    color: #ffffff;
+    transform: translateY(1px);
+    box-shadow: 0 0 16px #52D332;
+}
+
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #52D332;
+    outline-offset: 2px;
+}
+
+/* ------------------ Image areas ------------------ */
+.gms-media-bg {
+    background-color: #925709;
+}
+
+.gms-media-text {
+    color: #ffffff;
+}
+
+.gms-media-frame {
+    background-color: #925709;
 }

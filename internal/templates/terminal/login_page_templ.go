@@ -29,21 +29,50 @@ func LoginPage(errorMessage string) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><title>CommonTable Terminal - Log In</title><meta charset=\"utf-8\"><script src=\"https://cdn.tailwindcss.com\"></script><link rel=\"stylesheet\" href=\"/assets/css/CTStyleMain.css\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"></head><body class=\"min-h-screen flex flex-col items-center justify-center gms-dark-bg gms-light-text p-6\"><div class=\"w-full max-w-sm p-6 rounded-lg shadow-lg border gms-border-medium gms-content-bg gms-main-text\"><h2 class=\"text-xl font-bold mb-1 text-center\">Payment Terminal</h2><p class=\"text-sm text-center opacity-70 mb-4\">This screen simulates a card terminal — a device belonging to the restaurant, not a staff login.</p>")
+		templ_7745c5c3_Err = LayoutBare("Log In", loginPageContent(errorMessage)).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+func loginPageContent(errorMessage string) templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var2 == nil {
+			templ_7745c5c3_Var2 = templ.NopComponent
+		}
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"w-full max-w-sm\"><div class=\"rounded-2xl border gms-border-medium gms-dark-bg gms-light-text p-8 shadow-xl\"><div class=\"mb-6 text-center\"><img src=\"/assets/images/favicon.png\" alt=\"CommonTable\" class=\"mx-auto mb-3 h-20 w-20 object-contain\"><h1 class=\"gms-type-auth-title\">Payment Terminal</h1><p class=\"mt-1 gms-type-lead gms-demo-accent-text\">This screen simulates a card terminal — a device belonging to the restaurant, not a staff login.</p></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if errorMessage != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<p class=\"mb-4 p-2 rounded bg-red-100 text-red-800 text-sm text-center\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<p class=\"mb-4 rounded-lg bg-red-100 p-3 text-center gms-type-body text-red-800\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var2 string
-			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(errorMessage)
+			var templ_7745c5c3_Var3 string
+			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(errorMessage)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/terminal/login_page.templ`, Line: 18, Col: 91}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/templates/terminal/login_page.templ`, Line: 16, Col: 99}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -52,7 +81,7 @@ func LoginPage(errorMessage string) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<form method=\"POST\" action=\"/terminal/login\" class=\"space-y-4\"><label class=\"block\"><span class=\"text-sm font-medium mb-1 block\">Restaurant Name</span> <input type=\"text\" name=\"restaurant_name\" required autofocus class=\"p-2 border gms-border-medium rounded-md w-full\"></label> <label class=\"block\"><span class=\"text-sm font-medium mb-1 block\">Restaurant Password</span> <input type=\"password\" name=\"password\" required class=\"p-2 border gms-border-medium rounded-md w-full\"></label> <button type=\"submit\" class=\"w-full px-4 py-2 font-bold rounded-lg shadow-md gms-btn-submit border gms-border-medium\">Activate Terminal</button></form></div></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<form method=\"POST\" action=\"/terminal/login\" class=\"space-y-4\"><label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Restaurant Name</span> <input type=\"text\" name=\"restaurant_name\" required autofocus class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Restaurant Password</span> <input type=\"password\" name=\"password\" required class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <input type=\"submit\" value=\"Activate Terminal\" class=\"w-full cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium\"></form></div></main>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

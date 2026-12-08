@@ -5,24 +5,18 @@ import (
 	"CommonTable/internal/templates/shared"
 )
 
+// Quick menu on the home page: restaurants, shown in the sidebar.
 templ RestaurantQuickNav(restaurants []shared.RestaurantView, locale string) {
 	if len(restaurants) > 0 {
-		<div class="mb-6">
-			<h3 class="text-lg font-semibold mb-2 gms-main-text">Restaurants</h3>
-			<div class="flex flex-row flex-nowrap gap-3 overflow-x-auto pb-2">
-				for _, restaurant := range restaurants {
-					<a href={ templ.URL(helpers.WithLang("/restaurants/"+helpers.Itoa(restaurant.ID), locale)) } class="shrink-0 w-32 block gms-hover-bg-light border gms-border-medium rounded-lg shadow overflow-hidden">
-						<div class="h-20 w-full gms-dark-bg flex items-center justify-center">
-							if restaurant.LogoURL != "" {
-								<img src={ restaurant.LogoURL } alt={ restaurant.Name } class="h-full w-full object-cover"/>
-							} else {
-								<div class="gms-light-text opacity-70 text-xs italic">No Logo</div>
-							}
-						</div>
-						<p class="text-xs text-center gms-main-text p-1 truncate">{ restaurant.Name }</p>
+		<p class="mb-2 px-3 gms-type-eyebrow gms-demo-accent-text">Restaurants</p>
+		<ul class="max-h-48 space-y-1 overflow-y-auto lg:max-h-none">
+			for _, restaurant := range restaurants {
+				<li>
+					<a href={ templ.URL(helpers.WithLang("/restaurants/"+helpers.Itoa(restaurant.ID), locale)) } class="flex items-center rounded-md px-3 py-2 gms-type-label gms-light-text gms-primary-hover-bg">
+						<span class="block truncate">{ restaurant.Name }</span>
 					</a>
-				}
-			</div>
-		</div>
+				</li>
+			}
+		</ul>
 	}
 }

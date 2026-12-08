@@ -12,24 +12,29 @@ templ HomepagePage(welcomeText string, welcomeTextAlt string, images []htmlconte
 }
 
 templ homepagePageContent(welcomeText string, welcomeTextAlt string, images []htmlcontent.Image, successMessage string) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<h2 class="text-2xl font-bold gms-main-text mb-6 border-b-2 gms-border-medium pb-4">Homepage Content</h2>
-		if successMessage != "" {
-			<p class="mb-4 p-2 rounded bg-green-100 text-green-800 text-sm">{ successMessage }</p>
-		}
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				<p class="gms-type-eyebrow gms-dark-text">Admin</p>
+				<h1 class="mt-1 gms-type-page-title gms-main-text">Homepage Content</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">The welcome text and pictures customers see on the home page.</p>
+			</header>
+			if successMessage != "" {
+				<p class="mb-4 rounded-lg bg-green-100 p-3 gms-type-body text-green-800">{ successMessage }</p>
+			}
 		<form method="POST" action="/admin/homepage" enctype="multipart/form-data" data-wysiwyg-form class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Welcome Text</legend>
-				<div class="mb-4 p-3 rounded-lg gms-dark-bg gms-light-text text-sm">
-					<p class="font-semibold mb-1 gms-demo-accent-text">Tips</p>
-					<ul class="list-disc pl-5 space-y-0.5">
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Welcome Text</h2>
+				<div class="mb-4 rounded-lg border gms-border-medium p-3 gms-type-body">
+					<p class="mb-1 gms-type-strong gms-demo-accent-text">Tips</p>
+					<ul class="list-disc space-y-0.5 pl-5">
 						<li>Use the toolbar for headings, <strong>bold</strong> and <u>underline</u>.</li>
 						<li><code>{ "{{image1}}" }</code> … <code>{ "{{image4}}" }</code> — buttons insert a placeholder where that image will appear (an image with no placeholder is added at the end automatically).</li>
 						<li><code>---</code> on its own line — the Spacer button inserts a visual spacer line.</li>
 					</ul>
 				</div>
 				<div class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">English</span>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">English</span>
 					<div class="border gms-border-medium rounded-md overflow-hidden">
 						@editorToolbar("toolbar-en")
 						<div data-wysiwyg data-input="welcome_text" data-toolbar="toolbar-en" data-required="true" data-label="English welcome text" class="gms-content-bg gms-main-text"></div>
@@ -37,25 +42,26 @@ templ homepagePageContent(welcomeText string, welcomeTextAlt string, images []ht
 					<input type="hidden" id="welcome_text" name="welcome_text" value={ welcomeText }/>
 				</div>
 				<div class="block">
-					<span class="text-sm font-medium mb-1 block">Alt Language (optional — falls back to English if blank)</span>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Alt Language (optional — falls back to English if blank)</span>
 					<div class="border gms-border-medium rounded-md overflow-hidden">
 						@editorToolbar("toolbar-alt")
 						<div data-wysiwyg data-input="welcome_text_alt" data-toolbar="toolbar-alt" data-required="false" class="gms-content-bg gms-main-text"></div>
 					</div>
 					<input type="hidden" id="welcome_text_alt" name="welcome_text_alt" value={ welcomeTextAlt }/>
 				</div>
-			</fieldset>
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Images</legend>
+			</section>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Images</h2>
 				for i, img := range images {
 					@imageSlot(strconv.Itoa(i+1), img)
 				}
-				<span class="text-xs opacity-70 block mt-2">Width is a percentage of the text column. A shape other than Original crops the picture (it is never stretched). Position: 0 = left, 50 = centered, 100 = right.</span>
-			</fieldset>
+				<span class="mt-2 block gms-type-small opacity-80">Width is a percentage of the text column. A shape other than Original crops the picture (it is never stretched). Position: 0 = left, 50 = centered, 100 = right.</span>
+			</section>
 			<div class="lg:col-span-2 flex justify-end">
-				<input type="submit" value="Save Changes" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium"/>
+				<input type="submit" value="Save Changes" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium"/>
 			</div>
 		</form>
+		</div>
 	</main>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"/>
 	<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
@@ -78,40 +84,40 @@ templ editorToolbar(id string) {
 }
 
 templ imageSlot(n string, img htmlcontent.Image) {
-	<div class="mb-4 p-3 border rounded-lg gms-border-medium">
-		<span class="text-sm font-semibold mb-2 block">{ "Image " + n }</span>
+	<div class="mb-4 rounded-lg border gms-border-medium p-3">
+		<span class="mb-2 block gms-type-strong">{ "Image " + n }</span>
 		<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 			<div>
 				<img id={ "image-" + n + "-preview" } src={ img.URL } alt={ "Image " + n + " preview" } class={ "h-36 w-full object-cover rounded border gms-border-medium", templ.KV("hidden", img.URL == "") }/>
 				<div id={ "image-" + n + "-preview-placeholder" } class={ "h-36 w-full flex items-center justify-center rounded border gms-border-medium", templ.KV("hidden", img.URL != "") }>
-					<p class="text-sm italic opacity-70">No image set.</p>
+					<p class="gms-type-note opacity-80">No image set.</p>
 				</div>
 			</div>
 			<div class="space-y-2">
 				<label class="block">
-					<span class="text-xs font-medium block">Upload / replace</span>
-					<input type="file" name={ "image_" + n } data-preview-target={ "image-" + n + "-preview" } accept=".jpg,.jpeg,.png,.webp" class="p-1 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text"/>
+					<span class="mb-1 block gms-type-small gms-demo-accent-text">Upload / replace</span>
+					<input type="file" name={ "image_" + n } data-preview-target={ "image-" + n + "-preview" } accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-lg border gms-border-medium px-2 py-1 gms-dark-text"/>
 				</label>
 				<div class="grid grid-cols-2 gap-2">
 					<label class="block">
-						<span class="text-xs font-medium block">Width (10–100 %)</span>
-						<input type="number" name={ "width_" + n } min="10" max="100" value={ strconv.Itoa(img.WidthPercent) } class="p-1 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text"/>
+						<span class="mb-1 block gms-type-small gms-demo-accent-text">Width (10–100 %)</span>
+						<input type="number" name={ "width_" + n } min="10" max="100" value={ strconv.Itoa(img.WidthPercent) } class="w-full rounded-lg border gms-border-medium px-2 py-1 gms-dark-text"/>
 					</label>
 					<label class="block">
-						<span class="text-xs font-medium block">Position (0–100)</span>
-						<input type="number" name={ "position_" + n } min="0" max="100" value={ strconv.Itoa(img.PositionPercent) } class="p-1 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text"/>
+						<span class="mb-1 block gms-type-small gms-demo-accent-text">Position (0–100)</span>
+						<input type="number" name={ "position_" + n } min="0" max="100" value={ strconv.Itoa(img.PositionPercent) } class="w-full rounded-lg border gms-border-medium px-2 py-1 gms-dark-text"/>
 					</label>
 				</div>
 				<label class="block">
-					<span class="text-xs font-medium block">Shape</span>
-					<select name={ "shape_" + n } class="p-1 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text">
+					<span class="mb-1 block gms-type-small gms-demo-accent-text">Shape</span>
+					<select name={ "shape_" + n } class="w-full rounded-lg border gms-border-medium px-2 py-1 gms-dark-text">
 						for _, sh := range htmlcontent.Shapes {
 							<option value={ sh.Value } selected?={ sh.Value == img.Shape }>{ sh.Label }</option>
 						}
 					</select>
 				</label>
 				if img.URL != "" {
-					<label class="flex items-center gap-2 text-xs">
+					<label class="flex items-center gap-2 gms-type-small">
 						<input type="checkbox" name={ "remove_" + n } value="1"/>
 						Remove this image
 					</label>

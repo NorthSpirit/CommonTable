@@ -3,24 +3,28 @@ package chef
 import "strconv"
 
 templ ChatPage(employeeName string, restaurantName string, messages []ChatMessageView) {
-	@Layout(restaurantName+" - Chat", employeeName, chatPageContent(messages))
+	@Layout(restaurantName+" - Chat", employeeName, chatPageContent(restaurantName, messages))
 }
 
-templ chatPageContent(messages []ChatMessageView) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<h2 class="text-2xl font-bold gms-main-text mb-6 border-b-2 gms-border-medium pb-4">Restaurant Chat</h2>
-		<div class="max-w-3xl mx-auto w-full">
-			<div id="chat-messages" data-last-id={ lastMessageID(messages) } data-deleted-url="/chef/chat/deleted" class="gms-dark-bg rounded-lg p-4 h-96 overflow-y-auto space-y-2 mb-4">
+templ chatPageContent(restaurantName string, messages []ChatMessageView) {
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				<p class="gms-type-eyebrow gms-dark-text">{ restaurantName }</p>
+				<h1 class="mt-1 gms-type-page-title gms-main-text">Restaurant Chat</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Messages shared with everyone working at this restaurant.</p>
+			</header>
+			<div id="chat-messages" data-last-id={ lastMessageID(messages) } data-deleted-url="/chef/chat/deleted" class="mb-4 h-96 lg:h-[26rem] space-y-2 overflow-y-auto rounded-xl border gms-border-medium gms-dark-bg p-4 shadow-lg">
 				for _, m := range messages {
 					@chatMessageRow(m)
 				}
 				if len(messages) == 0 {
-					<p class="text-center italic gms-demo-accent-text">No messages yet.</p>
+					<p class="text-center gms-type-note gms-demo-accent-text">No messages yet.</p>
 				}
 			</div>
 			<form id="chat-form" method="POST" action="/chef/chat/send" class="flex gap-2">
-				<input type="text" id="chat-input" name="message" data-validate="generic" required autocomplete="off" placeholder="Type a message..." class="p-2 border gms-border-medium rounded-md w-full"/>
-				<button type="submit" class="px-4 py-2 font-bold rounded-lg shadow-md gms-btn-submit border gms-border-medium whitespace-nowrap">
+				<input type="text" id="chat-input" name="message" data-validate="generic" required autocomplete="off" placeholder="Type a message..." class="w-full rounded-lg border gms-border-medium px-3 py-2"/>
+				<button type="submit" class="whitespace-nowrap rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium">
 					Send
 				</button>
 			</form>
@@ -33,8 +37,8 @@ templ chatPageContent(messages []ChatMessageView) {
 }
 
 templ chatMessageRow(m ChatMessageView) {
-	<div class="text-sm gms-light-text" data-message-id={ strconv.Itoa(int(m.ID)) }>
-		<span class="font-bold">{ m.SenderName }</span>
+	<div class="gms-type-body gms-light-text" data-message-id={ strconv.Itoa(int(m.ID)) }>
+		<span class="gms-type-bold">{ m.SenderName }</span>
 		<span class="opacity-70">({ m.SentAt }):</span>
 		{ " " + m.Message }
 	</div>

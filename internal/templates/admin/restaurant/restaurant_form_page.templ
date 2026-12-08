@@ -21,70 +21,71 @@ func formAction(isEdit bool, id int32) templ.SafeURL {
 }
 
 templ restaurantFormContent(isEdit bool, restaurant adminshared.RestaurantView, errorMessage string) {
-	<main class="flex-1 px-6 py-4 gms-content-bg gms-main-text">
-		<div class="flex items-center gap-4 mb-6 border-b-2 gms-border-medium pb-4">
-			@adminshared.BackLink("/admin/restaurants", "Back")
-			<h2 class="text-2xl font-bold gms-main-text">
-				{ formTitle(isEdit) }
-			</h2>
-		</div>
+	<main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 gms-content-bg gms-main-text">
+		<div class="w-full">
+			<header class="mb-8 border-b-2 gms-border-medium pb-4">
+				@adminshared.BackLink("/admin/restaurants", "Back to restaurants")
+				<h1 class="mt-3 gms-type-page-title gms-main-text">{ formTitle(isEdit) }</h1>
+				<p class="mt-1 gms-type-lead gms-main-text opacity-80">Contact details, description, password and logo.</p>
+			</header>
 		if errorMessage != "" {
-			<p class="mb-4 p-2 rounded bg-red-100 text-red-800 text-sm">{ errorMessage }</p>
+			<p class="mb-4 rounded-lg bg-red-100 p-3 gms-type-body text-red-800">{ errorMessage }</p>
 		}
 		<form method="POST" action={ formAction(isEdit, restaurant.ID) } enctype="multipart/form-data" class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full items-start">
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Details</legend>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Details</h2>
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Name</span>
-					<input type="text" name="name" value={ restaurant.Name } maxlength="255" required class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Name</span>
+					<input type="text" name="name" value={ restaurant.Name } maxlength="255" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Address</span>
-					<input type="text" name="address" value={ restaurant.Address } class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Address</span>
+					<input type="text" name="address" value={ restaurant.Address } class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Phone</span>
-					<input type="text" name="phone" value={ restaurant.Phone } maxlength="30" class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Phone</span>
+					<input type="text" name="phone" value={ restaurant.Phone } maxlength="30" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Email</span>
-					<input type="email" name="email" value={ restaurant.Email } maxlength="254" class="p-2 border gms-border-medium rounded-md w-full"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Email</span>
+					<input type="email" name="email" value={ restaurant.Email } maxlength="254" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Description (English)</span>
-					<textarea name="description" rows="4" class="p-2 border gms-border-medium rounded-md w-full">{ restaurant.Description }</textarea>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Description (English)</span>
+					<textarea name="description" rows="4" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">{ restaurant.Description }</textarea>
 				</label>
 				<label class="block mb-4">
-					<span class="text-sm font-medium mb-1 block">Description (Alt Language, optional)</span>
-					<textarea name="description_alt" rows="4" class="p-2 border gms-border-medium rounded-md w-full">{ restaurant.DescriptionAlt }</textarea>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Description (Alt Language, optional)</span>
+					<textarea name="description_alt" rows="4" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text">{ restaurant.DescriptionAlt }</textarea>
 				</label>
 				if isEdit {
 					<label class="block">
-						<span class="text-sm font-medium mb-1 block">New Password (leave blank to keep current)</span>
-						<input type="password" name="password" maxlength="72" class="p-2 border gms-border-medium rounded-md w-full"/>
+						<span class="mb-1 block gms-type-label gms-demo-accent-text">New Password (leave blank to keep current)</span>
+						<input type="password" name="password" maxlength="72" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 					</label>
 				} else {
 					<label class="block">
-						<span class="text-sm font-medium mb-1 block">Password</span>
-						<input type="password" name="password" maxlength="72" required class="p-2 border gms-border-medium rounded-md w-full"/>
+						<span class="mb-1 block gms-type-label gms-demo-accent-text">Password</span>
+						<input type="password" name="password" maxlength="72" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 					</label>
 				}
-			</fieldset>
-			<fieldset class="border p-4 rounded-lg gms-border-medium">
-				<legend class="text-lg font-semibold px-2">Logo</legend>
+			</section>
+			<section class="rounded-xl border gms-border-medium gms-dark-bg gms-light-text p-5 shadow-lg">
+				<h2 class="mb-4 gms-type-heading">Logo</h2>
 				<img id="logo-preview" src={ restaurant.LogoURL } alt="Logo preview" class={ "h-32 w-32 object-cover rounded border gms-border-medium mb-4", templ.KV("hidden", restaurant.LogoURL == "") }/>
 				<div id="logo-preview-placeholder" class={ "h-32 w-32 flex items-center justify-center rounded border gms-border-medium mb-4", templ.KV("hidden", restaurant.LogoURL != "") }>
-					<p class="text-sm italic opacity-70">No logo set.</p>
+					<p class="gms-type-note opacity-80">No logo set.</p>
 				</div>
 				<label class="block">
-					<span class="text-sm font-medium mb-1 block">Replace Logo</span>
-					<input type="file" name="logo" data-preview-target="logo-preview" accept=".jpg,.jpeg,.png,.webp" class="p-2 border gms-border-medium rounded-md w-full gms-content-bg gms-main-text"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Replace Logo</span>
+					<input type="file" name="logo" data-preview-target="logo-preview" accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
-			</fieldset>
+			</section>
 			<div class="lg:col-span-2 flex justify-end">
-				<input type="submit" value="Save" class="px-4 py-2 font-bold rounded-lg shadow-md cursor-pointer gms-btn-submit border gms-border-medium"/>
+				<input type="submit" value="Save" class="cursor-pointer rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium"/>
 			</div>
 		</form>
+		</div>
 	</main>
 	<script src="/assets/jsscripts/image_preview.js"></script>
 }

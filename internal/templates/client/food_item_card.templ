@@ -5,20 +5,24 @@ import (
 	"CommonTable/internal/templates/shared"
 )
 
+// FoodItemCard is the one dish tile used on the menu page and  in the quick menu.
 templ FoodItemCard(item shared.MenuItemView, locale string) {
-	<a href={ templ.URL(helpers.WithLang("/items/"+helpers.Itoa(item.ID), locale)) } class="block gms-hover-bg-light border gms-border-medium rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
-		<div class="h-32 w-full gms-dark-bg flex items-center justify-center relative">
-			if item.ImageURL != "" {
-				<img src={ item.ImageURL } alt={ item.Name } class="h-full w-full object-cover"/>
+	@dishTile(helpers.WithLang("/items/"+helpers.Itoa(item.ID), locale), item.Name, item.ImageURL, item.Price, true)
+}
+
+templ dishTile(href string, name string, imageURL string, price float64, showPrice bool) {
+	<a href={ templ.URL(href) } class="block overflow-hidden rounded-xl border gms-border-medium gms-dark-bg gms-light-text gms-dashboard-highlight shadow-lg transition-all duration-300">
+		<div class="relative flex h-36 w-full items-center justify-center gms-media-bg">
+			if imageURL != "" {
+				<img src={ imageURL } alt={ name } class="h-full w-full object-cover"/>
 			} else {
-				<div class="gms-light-text opacity-70 italic">No Image Available</div>
+				<div class="gms-type-note gms-media-text opacity-70">No Image</div>
 			}
 		</div>
 		<div class="p-4">
-			<h3 class="text-xl font-bold mb-1 gms-main-text">{ item.Name }</h3>
-			<p class="text-lg gms-main-text font-semibold">€{ helpers.FormatPrice(item.Price) }</p>
-			if item.Description != "" {
-				<p class="gms-main-text text-sm line-clamp-2 mt-2">{ item.Description }</p>
+			<h2 class="gms-type-heading">{ name }</h2>
+			if showPrice {
+				<p class="mt-1 gms-type-strong gms-demo-accent-text">€{ helpers.FormatPrice(price) }</p>
 			}
 		</div>
 	</a>
