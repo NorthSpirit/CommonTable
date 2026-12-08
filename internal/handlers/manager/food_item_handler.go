@@ -109,6 +109,20 @@ func (h *FoodItemHandler) verifyMenuOwnership(r *http.Request, menuID int32, res
 	return nil
 }
 
+// verifyItemOwnership confirms the dish belongs to the manager's own restaurant.
+// Menu ownership alone isn't enough, since the item ID in the URL is separate from the menu ID,
+// so a dish of another restaurant could be sent along with the manager's own menu
+func (h *FoodItemHandler) verifyItemOwnership(r *http.Request, itemID int32, restaurantID int32) error {
+	item, err := h.foodItemService.GetFoodItemByID(r.Context(), itemID)
+	if err != nil {
+		return err
+	}
+	if item.RestaurantID != restaurantID {
+		return pgx.ErrNoRows
+	}
+	return nil
+}
+
 // NewForm handles GET /manager/menus/{menuID}/items/new
 func (h *FoodItemHandler) NewForm(w http.ResponseWriter, r *http.Request) {
 	claims := claimsFromContext(r.Context())
@@ -239,6 +253,11 @@ func (h *FoodItemHandler) EditForm(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
+		return
+	}
+
 	item, err := h.foodItemService.GetFoodItemByID(r.Context(), int32(itemID))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -291,6 +310,11 @@ func (h *FoodItemHandler) Update(w http.ResponseWriter, r *http.Request) {
 	itemID, err := strconv.Atoi(chi.URLParam(r, "itemID"))
 	if err != nil {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
 		return
 	}
 
@@ -434,6 +458,11 @@ func (h *FoodItemHandler) Delete(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
 		return
 	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
+		return
+	}
 	if err := h.foodItemService.DeleteFoodItem(r.Context(), int32(itemID)); err != nil {
 		http.Error(w, "failed to delete food item", http.StatusInternalServerError)
 		return
@@ -461,6 +490,11 @@ func (h *FoodItemHandler) Restore(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
 		return
 	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
+		return
+	}
 	if err := h.foodItemService.RestoreFoodItem(r.Context(), int32(itemID)); err != nil {
 		http.Error(w, "failed to restore food item", http.StatusInternalServerError)
 		return
@@ -470,10 +504,17 @@ func (h *FoodItemHandler) Restore(w http.ResponseWriter, r *http.Request) {
 
 // AddIngredient handles POST /manager/menus/{menuID}/items/{itemID}/ingredients/add
 func (h *FoodItemHandler) AddIngredient(w http.ResponseWriter, r *http.Request) {
+	claims := claimsFromContext(r.Context())
+
 	menuID := chi.URLParam(r, "menuID")
 	itemID, err := strconv.Atoi(chi.URLParam(r, "itemID"))
 	if err != nil {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
 		return
 	}
 
@@ -498,10 +539,17 @@ func (h *FoodItemHandler) AddIngredient(w http.ResponseWriter, r *http.Request) 
 // CreateIngredient handles POST /manager/menus/{menuID}/items/{itemID}/ingredients/create
 
 func (h *FoodItemHandler) CreateIngredient(w http.ResponseWriter, r *http.Request) {
+	claims := claimsFromContext(r.Context())
+
 	menuID := chi.URLParam(r, "menuID")
 	itemID, err := strconv.Atoi(chi.URLParam(r, "itemID"))
 	if err != nil {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
 		return
 	}
 
@@ -537,10 +585,17 @@ func (h *FoodItemHandler) CreateIngredient(w http.ResponseWriter, r *http.Reques
 
 // RemoveIngredient handles POST /manager/menus/{menuID}/items/{itemID}/ingredients/{ingredientID}/remove
 func (h *FoodItemHandler) RemoveIngredient(w http.ResponseWriter, r *http.Request) {
+	claims := claimsFromContext(r.Context())
+
 	menuID := chi.URLParam(r, "menuID")
 	itemID, err := strconv.Atoi(chi.URLParam(r, "itemID"))
 	if err != nil {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
 		return
 	}
 	ingredientID, err := strconv.Atoi(chi.URLParam(r, "ingredientID"))

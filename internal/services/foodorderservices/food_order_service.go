@@ -14,6 +14,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
+// ErrItemOfAnotherRestaurant is returned when an order is given a dish, which belongs to some other restaurant
+var ErrItemOfAnotherRestaurant = errors.New("item belongs to another restaurant")
+
 type FoodOrderService struct {
 	queries *repository.Queries
 }
@@ -269,6 +272,11 @@ func (s *FoodOrderService) CreateOrderWithItemsAtomic(
 			return repository.FoodOrder{}, fmt.Errorf("get item %d: %w", line.ItemID, err) // Item wasn't gotten - the lookup failed (item missing or DB error)
 		}
 
+		// Dish of some other restaurant can't be a part of this restaurant's order
+		if item.RestaurantID != restaurantID {
+			return repository.FoodOrder{}, ErrItemOfAnotherRestaurant
+		}
+
 		// Price is first, because it shouldn't be null, if it's null, it gets turned to 0
 		price := item.Price
 		if !price.Valid {
@@ -341,6 +349,12 @@ func (s *FoodOrderService) AppendItemsToOrderAtomic(
 		return fmt.Errorf("check idempotency: %w", err) // Query itself failed
 	}
 
+	// The order's restaurant is needed to make sure, that the dishes are its own
+	order, err := q.GetFoodOrder(ctx, orderID)
+	if err != nil {
+		return fmt.Errorf("get order %d: %w", orderID, err)
+	}
+
 	// For every food line in the order passed to this method
 	for _, line := range lines {
 
@@ -349,6 +363,11 @@ func (s *FoodOrderService) AppendItemsToOrderAtomic(
 		if err != nil {
 			return fmt.Errorf("get item %d: %w", line.ItemID, err)
 		} // Item wasn't gotten - the lookup failed (item missing or DB error)
+
+		// Dish of some other restaurant can't be a part of this restaurant's order
+		if item.RestaurantID != order.RestaurantID {
+			return ErrItemOfAnotherRestaurant
+		}
 
 		// Price is first, because it shouldn't be null, if it's null, it gets turned to 0
 		price := item.Price

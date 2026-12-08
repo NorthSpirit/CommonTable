@@ -71,6 +71,19 @@ func (h *MenuHandler) List(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// verifyItemOwnership confirms the dish belongs to the chef's own restaurant,
+// the IDs in the URL are only IDs, nothing says they are this restaurant's
+func (h *MenuHandler) verifyItemOwnership(r *http.Request, itemID int32, restaurantID int32) error {
+	item, err := h.foodItemService.GetFoodItemByID(r.Context(), itemID)
+	if err != nil {
+		return err
+	}
+	if item.RestaurantID != restaurantID {
+		return pgx.ErrNoRows
+	}
+	return nil
+}
+
 // MenuDetail handles GET /chef/menus/{menuID}
 func (h *MenuHandler) MenuDetail(w http.ResponseWriter, r *http.Request) {
 	claims := claimsFromContext(r.Context())
@@ -88,6 +101,10 @@ func (h *MenuHandler) MenuDetail(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		http.Error(w, "failed to load menu", http.StatusInternalServerError)
+		return
+	}
+	if menu.RestaurantID != claims.RestaurantID {
+		http.NotFound(w, r)
 		return
 	}
 
@@ -176,6 +193,11 @@ func (h *MenuHandler) ItemDetail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
+		return
+	}
+
 	view, err := h.buildItemDetailView(r, int32(menuID), int32(itemID))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -203,6 +225,11 @@ func (h *MenuHandler) UpdateInstructions(w http.ResponseWriter, r *http.Request)
 	itemID, err := strconv.Atoi(chi.URLParam(r, "itemID"))
 	if err != nil {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
 		return
 	}
 
@@ -239,6 +266,8 @@ func (h *MenuHandler) UpdateInstructions(w http.ResponseWriter, r *http.Request)
 
 // ToggleAvailability handles POST /chef/menus/{menuID}/items/{itemID}/availability
 func (h *MenuHandler) ToggleAvailability(w http.ResponseWriter, r *http.Request) {
+	claims := claimsFromContext(r.Context())
+
 	menuID, err := strconv.Atoi(chi.URLParam(r, "menuID"))
 	if err != nil {
 		http.Error(w, "invalid menu id", http.StatusBadRequest)
@@ -247,6 +276,11 @@ func (h *MenuHandler) ToggleAvailability(w http.ResponseWriter, r *http.Request)
 	itemID, err := strconv.Atoi(chi.URLParam(r, "itemID"))
 	if err != nil {
 		http.Error(w, "invalid item id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.verifyItemOwnership(r, int32(itemID), claims.RestaurantID); err != nil {
+		http.NotFound(w, r)
 		return
 	}
 

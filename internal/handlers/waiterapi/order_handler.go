@@ -140,6 +140,10 @@ func (h *OrderHandler) Create(w http.ResponseWriter, r *http.Request) {
 		// Note: ATOMIC!
 		if activeErr == nil {
 			if err := h.foodOrderService.AppendItemsToOrderAtomic(r.Context(), h.pool, activeOrder.ID, req.IdempotencyKey, lines); err != nil {
+				if errors.Is(err, foodorderservices.ErrItemOfAnotherRestaurant) {
+					writeError(w, http.StatusBadRequest, "item not found")
+					return
+				}
 				writeError(w, http.StatusInternalServerError, "failed to add items to existing order")
 				return
 			}
@@ -201,6 +205,10 @@ func (h *OrderHandler) Create(w http.ResponseWriter, r *http.Request) {
 		r.Context(), h.pool, claims.RestaurantID, req.TableID, claims.EmployeeID, orderNumber, notes, req.IdempotencyKey, lines,
 	)
 	if err != nil {
+		if errors.Is(err, foodorderservices.ErrItemOfAnotherRestaurant) {
+			writeError(w, http.StatusBadRequest, "item not found")
+			return
+		}
 
 		// One last time, the database itself checks if it's unique violation
 		// Two requests with the same key can arrive at once
@@ -251,8 +259,24 @@ func (h *OrderHandler) RemoveItem(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "order not found")
 		return
 	}
+	// Orders of other restaurants don't exist as far as this waiter is concerned
+	claims := claimsFromContext(r.Context())
+	if order.RestaurantID != claims.RestaurantID {
+		writeError(w, http.StatusNotFound, "order not found")
+		return
+	}
 	if order.OrderStatus != repository.OrderStatusPending {
 		writeError(w, http.StatusConflict, "order is already being prepared and can no longer be edited")
+		return
+	}
+
+	belongs, err := h.itemOrderService.ItemBelongsToOrder(r.Context(), itemOrderID, orderID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load item")
+		return
+	}
+	if !belongs {
+		writeError(w, http.StatusNotFound, "item not found")
 		return
 	}
 
@@ -292,8 +316,24 @@ func (h *OrderHandler) UpdateItemQuantity(w http.ResponseWriter, r *http.Request
 		writeError(w, http.StatusNotFound, "order not found")
 		return
 	}
+	// Orders of other restaurants don't exist as far as this waiter is concerned
+	claims := claimsFromContext(r.Context())
+	if order.RestaurantID != claims.RestaurantID {
+		writeError(w, http.StatusNotFound, "order not found")
+		return
+	}
 	if order.OrderStatus != repository.OrderStatusPending {
 		writeError(w, http.StatusConflict, "order is already being prepared and can no longer be edited")
+		return
+	}
+
+	belongs, err := h.itemOrderService.ItemBelongsToOrder(r.Context(), itemOrderID, orderID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load item")
+		return
+	}
+	if !belongs {
+		writeError(w, http.StatusNotFound, "item not found")
 		return
 	}
 
@@ -407,6 +447,12 @@ func (h *OrderHandler) CancelOrder(w http.ResponseWriter, r *http.Request) {
 
 	order, err := h.foodOrderService.GetFoodOrder(r.Context(), int32(orderID))
 	if err != nil {
+		writeError(w, http.StatusNotFound, "order not found")
+		return
+	}
+	// Orders of other restaurants don't exist as far as this waiter is concerned
+	claims := claimsFromContext(r.Context())
+	if order.RestaurantID != claims.RestaurantID {
 		writeError(w, http.StatusNotFound, "order not found")
 		return
 	}

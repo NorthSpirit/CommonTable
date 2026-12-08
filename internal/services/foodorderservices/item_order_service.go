@@ -2,10 +2,13 @@ package foodorderservices
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"CommonTable/internal/helpers"
 	"CommonTable/internal/repository"
+
+	"github.com/jackc/pgx/v5"
 )
 
 type ItemOrderService struct {
@@ -29,6 +32,15 @@ func (s *ItemOrderService) AddItemToOrder(
 	item, err := s.queries.GetFoodItem(ctx, itemID)
 	if err != nil {
 		return repository.ItemOrder{}, fmt.Errorf("look up food item for snapshot: %w", err)
+	}
+
+	// Dish of some other restaurant can't be a part of this restaurant's order
+	order, err := s.queries.GetFoodOrder(ctx, orderID)
+	if err != nil {
+		return repository.ItemOrder{}, fmt.Errorf("get order: %w", err)
+	}
+	if item.RestaurantID != order.RestaurantID {
+		return repository.ItemOrder{}, ErrItemOfAnotherRestaurant
 	}
 
 	itemOrder, err := s.queries.AddItemToOrder(ctx, repository.AddItemToOrderParams{
@@ -55,6 +67,20 @@ func (s *ItemOrderService) ListItemsForOrder(ctx context.Context, orderID int32)
 	}
 
 	return items, nil
+}
+
+// ItemBelongsToOrder tells whether the item line really is a part of the given order
+// Without it, a line of some other order could be edited by sending its ID in the URL of another order
+func (s *ItemOrderService) ItemBelongsToOrder(ctx context.Context, itemOrderID int32, orderID int32) (bool, error) {
+	itemOrder, err := s.queries.GetItemOrder(ctx, itemOrderID)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return false, nil
+		}
+		return false, fmt.Errorf("get item order: %w", err)
+	}
+
+	return itemOrder.OrderID == orderID, nil
 }
 
 func (s *ItemOrderService) UpdateItemOrderQuantity(ctx context.Context, id int32, quantity int32) error {

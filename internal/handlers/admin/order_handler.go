@@ -321,6 +321,12 @@ func (h *OrderHandler) UpdatePaymentStatus(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	// The payment has to be one of this order's payments
+	if current.OrderID != int32(orderID) {
+		http.NotFound(w, r)
+		return
+	}
+
 	// A refund is a real, physical event — once recorded, the payment
 	// is terminal. Allowing it to be flipped back to paid/pending would
 	// make the system claim money is present that has already been
@@ -548,6 +554,16 @@ func (h *OrderHandler) RemoveItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	belongs, err := h.itemOrderService.ItemBelongsToOrder(r.Context(), int32(itemOrderID), int32(orderID))
+	if err != nil {
+		http.Error(w, "failed to load item", http.StatusInternalServerError)
+		return
+	}
+	if !belongs {
+		http.NotFound(w, r)
+		return
+	}
+
 	if err := h.itemOrderService.RemoveItemFromOrder(r.Context(), int32(itemOrderID)); err != nil {
 		http.Error(w, "failed to remove item", http.StatusInternalServerError)
 		return
@@ -593,6 +609,16 @@ func (h *OrderHandler) UpdateItemQuantity(w http.ResponseWriter, r *http.Request
 	}
 	if order.OrderStatus != repository.OrderStatusPending {
 		http.Error(w, "order is already being prepared and can no longer be edited", http.StatusConflict)
+		return
+	}
+
+	belongs, err := h.itemOrderService.ItemBelongsToOrder(r.Context(), int32(itemOrderID), int32(orderID))
+	if err != nil {
+		http.Error(w, "failed to load item", http.StatusInternalServerError)
+		return
+	}
+	if !belongs {
+		http.NotFound(w, r)
 		return
 	}
 
@@ -747,6 +773,10 @@ func (h *OrderHandler) AddItem(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if _, err := h.itemOrderService.AddItemToOrder(r.Context(), int32(orderID), int32(itemID), int32(quantity), price, nil, nil); err != nil {
+		if errors.Is(err, foodorderservices.ErrItemOfAnotherRestaurant) {
+			http.Error(w, "item not found", http.StatusBadRequest)
+			return
+		}
 		http.Error(w, "failed to add item", http.StatusInternalServerError)
 		return
 	}
