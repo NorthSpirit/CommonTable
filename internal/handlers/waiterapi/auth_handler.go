@@ -89,7 +89,7 @@ func (h *AuthHandler) EmployeeLogin(w http.ResponseWriter, r *http.Request) {
 	dbEmployee, err := h.authService.VerifyEmployeeLogin(r.Context(), req.RestaurantID, req.EmployeeName, req.Password)
 	if err != nil {
 		if errors.Is(err, authservices.ErrInvalidCredentials) {
-			writeError(w, http.StatusUnauthorized, "incorrect name or password")
+			writeError(w, http.StatusUnauthorized, "incorrect username or password")
 			return
 		}
 		writeError(w, http.StatusInternalServerError, "login failed")
