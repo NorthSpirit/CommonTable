@@ -27,6 +27,12 @@ templ employeesPageContent(restaurantID int32, restaurantName string, employees 
 							}
 						</div>
 						<p class="mt-1 gms-type-body capitalize gms-demo-accent-text">{ employee.Role }</p>
+						<p class="gms-type-small opacity-80">Username: { employee.Username }</p>
+						if employee.LastLogin != "" {
+							<p class="gms-type-small opacity-80">Last login: { employee.LastLogin }</p>
+						} else {
+							<p class="gms-type-small opacity-80">Never logged in</p>
+						}
 						if employee.Email != "" {
 							<p class="mt-2 gms-type-small opacity-80">{ employee.Email }</p>
 						}

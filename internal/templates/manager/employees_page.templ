@@ -25,6 +25,12 @@ templ employeesPageContent(restaurantName string, employees []EmployeeView) {
 							}
 						</div>
 						<p class="mt-1 gms-type-body capitalize gms-demo-accent-text">{ e.Role }</p>
+						<p class="gms-type-small opacity-80">Username: { e.Username }</p>
+						if e.LastLogin != "" {
+							<p class="gms-type-small opacity-80">Last login: { e.LastLogin }</p>
+						} else {
+							<p class="gms-type-small opacity-80">Never logged in</p>
+						}
 						if e.Email != "" {
 							<p class="mt-2 gms-type-small opacity-80">{ e.Email }</p>
 						}

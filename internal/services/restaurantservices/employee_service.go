@@ -26,13 +26,13 @@ func (f *EmployeeService) GetEmployeeByID(ctx context.Context, id int32) (reposi
 	return employee, nil
 }
 
-func (f *EmployeeService) GetEmployeeByRestaurantAndName(ctx context.Context, restaurantID int32, name string) (repository.Employee, error) {
-	employee, err := f.queries.GetEmployeeByRestaurantAndName(ctx, repository.GetEmployeeByRestaurantAndNameParams{
+func (f *EmployeeService) GetEmployeeByRestaurantAndUsername(ctx context.Context, restaurantID int32, username string) (repository.Employee, error) {
+	employee, err := f.queries.GetEmployeeByRestaurantAndUsername(ctx, repository.GetEmployeeByRestaurantAndUsernameParams{
 		RestaurantID: restaurantID,
-		Name:         name,
+		Username:     username,
 	})
 	if err != nil {
-		return repository.Employee{}, fmt.Errorf("get employee by restaurant and name: %w", err)
+		return repository.Employee{}, fmt.Errorf("get employee by restaurant and username: %w", err)
 	}
 
 	return employee, nil
@@ -59,7 +59,9 @@ func (f *EmployeeService) ListActiveEmployeesByRestaurant(ctx context.Context, r
 func (f *EmployeeService) InsertEmployee(
 	ctx context.Context,
 	restaurantID int32,
-	name string,
+	username string,
+	firstName string,
+	lastName *string,
 	role repository.EmployeeRole,
 	pinHash *string,
 	hireDate *time.Time,
@@ -69,7 +71,9 @@ func (f *EmployeeService) InsertEmployee(
 
 	employee, err := f.queries.CreateEmployee(ctx, repository.CreateEmployeeParams{
 		RestaurantID: restaurantID,
-		Name:         name,
+		Username:     username,
+		FirstName:    firstName,
+		LastName:     helpers.TextFromString(lastName),
 		Role:         role,
 		PinHash:      helpers.TextFromString(pinHash),
 		HireDate:     helpers.TimestampFromTimePtr(hireDate),
@@ -86,21 +90,42 @@ func (f *EmployeeService) InsertEmployee(
 func (f *EmployeeService) UpdateEmployee(
 	ctx context.Context,
 	id int32,
-	name string,
+	username string,
+	firstName string,
+	lastName *string,
 	role repository.EmployeeRole,
+	hireDate *time.Time,
 	email *string,
 	phoneNumber *string,
 ) error {
 
 	err := f.queries.UpdateEmployee(ctx, repository.UpdateEmployeeParams{
 		ID:          id,
-		Name:        name,
+		Username:    username,
+		FirstName:   firstName,
+		LastName:    helpers.TextFromString(lastName),
 		Role:        role,
+		HireDate:    helpers.TimestampFromTimePtr(hireDate),
 		Email:       helpers.TextFromString(email),
 		PhoneNumber: helpers.TextFromString(phoneNumber),
 	})
 	if err != nil {
 		return fmt.Errorf("update employee: %w", err)
+	}
+
+	return nil
+}
+
+// UpdateEmployeeContact is what the employees themselves can change on their own profile page,
+// the username, the names and the role are left to the manager and the admin
+func (f *EmployeeService) UpdateEmployeeContact(ctx context.Context, id int32, email *string, phoneNumber *string) error {
+	err := f.queries.UpdateEmployeeContact(ctx, repository.UpdateEmployeeContactParams{
+		ID:          id,
+		Email:       helpers.TextFromString(email),
+		PhoneNumber: helpers.TextFromString(phoneNumber),
+	})
+	if err != nil {
+		return fmt.Errorf("update employee contact: %w", err)
 	}
 
 	return nil

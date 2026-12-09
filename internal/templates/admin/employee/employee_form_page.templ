@@ -37,8 +37,16 @@ templ employeeFormContent(restaurantID int32, isEdit bool, employee adminshared.
 				<h2 class="mb-4 gms-type-heading">Details</h2>
 				<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 				<label class="block">
-					<span class="mb-1 block gms-type-label gms-demo-accent-text">Name</span>
-					<input type="text" name="name" value={ employee.Name } maxlength="255" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Username (used to log in)</span>
+					<input type="text" name="username" value={ employee.Username } maxlength="255" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+				</label>
+				<label class="block">
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">First Name</span>
+					<input type="text" name="first_name" value={ employee.FirstName } maxlength="255" required class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
+				</label>
+				<label class="block">
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Last Name</span>
+					<input type="text" name="last_name" value={ employee.LastName } maxlength="255" class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 				<label class="block">
 					<span class="mb-1 block gms-type-label gms-demo-accent-text">Role</span>
@@ -47,6 +55,10 @@ templ employeeFormContent(restaurantID int32, isEdit bool, employee adminshared.
 						<option value="chef" selected?={ employee.Role == "chef" }>Chef</option>
 						<option value="manager" selected?={ employee.Role == "manager" }>Manager</option>
 					</select>
+				</label>
+				<label class="block">
+					<span class="mb-1 block gms-type-label gms-demo-accent-text">Hire Date</span>
+					<input type="date" name="hire_date" value={ employee.HireDate } class="w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text"/>
 				</label>
 				<label class="block">
 					<span class="mb-1 block gms-type-label gms-demo-accent-text">Email</span>

@@ -49,7 +49,7 @@ func (h *ProfileHandler) Update(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	dbEmployee, err := h.employeeService.GetEmployeeByID(r.Context(), claims.EmployeeID)
+	_, err := h.employeeService.GetEmployeeByID(r.Context(), claims.EmployeeID)
 	if err != nil {
 		http.Error(w, "failed to load profile", http.StatusInternalServerError)
 		return
@@ -66,11 +66,9 @@ func (h *ProfileHandler) Update(w http.ResponseWriter, r *http.Request) {
 
 	// Name and role are deliberately not editable here — only an admin
 	// changes those, via the employee's admin record.
-	err = h.employeeService.UpdateEmployee(
+	err = h.employeeService.UpdateEmployeeContact(
 		r.Context(),
 		claims.EmployeeID,
-		dbEmployee.Name,
-		dbEmployee.Role,
 		strPtrOrNil(email),
 		strPtrOrNil(phone),
 	)

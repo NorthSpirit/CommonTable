@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"CommonTable/internal/helpers"
 	"CommonTable/internal/repository"
@@ -73,12 +74,15 @@ func (h *EmployeeHandler) Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	name := r.FormValue("name")
+	username := strings.TrimSpace(r.FormValue("username"))
+	firstName := strings.TrimSpace(r.FormValue("first_name"))
+	lastName := strings.TrimSpace(r.FormValue("last_name"))
+	hireDateRaw := r.FormValue("hire_date")
 	pin := r.FormValue("pin")
 	roleRaw := r.FormValue("role")
 	email := r.FormValue("email")
 	phone := r.FormValue("phone_number")
-	view := managertmpl.EmployeeView{Name: name, Role: roleRaw, Email: email, PhoneNumber: phone}
+	view := managertmpl.EmployeeView{Username: username, FirstName: firstName, LastName: lastName, HireDate: hireDateRaw, Role: roleRaw, Email: email, PhoneNumber: phone}
 
 	// Enforced here too, not just hidden from the UI — a manager can
 	// only ever create waiter or chef accounts, never another manager.
@@ -88,13 +92,22 @@ func (h *EmployeeHandler) Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if name == "" || pin == "" {
+	if username == "" || firstName == "" || pin == "" {
 		w.WriteHeader(http.StatusBadRequest)
-		_ = managertmpl.EmployeeFormPage(claims.Name, false, view, "Name and PIN are required.").Render(r.Context(), w)
+		_ = managertmpl.EmployeeFormPage(claims.Name, false, view, "Username, first name and PIN are required.").Render(r.Context(), w)
 		return
 	}
 
-	msg := helpers.CheckLengths(helpers.FieldLimit{Label: "Name", Value: name, Max: 255})
+	hireDate, hireErr := helpers.ParseHireDate(hireDateRaw)
+
+	msg := helpers.CheckLengths(
+		helpers.FieldLimit{Label: "Username", Value: username, Max: 255},
+		helpers.FieldLimit{Label: "First name", Value: firstName, Max: 255},
+		helpers.FieldLimit{Label: "Last name", Value: lastName, Max: 255},
+	)
+	if msg == "" && hireErr != nil {
+		msg = hireErr.Error()
+	}
 	if msg == "" {
 		msg = helpers.ValidateContact(email, phone)
 	}
@@ -116,17 +129,19 @@ func (h *EmployeeHandler) Create(w http.ResponseWriter, r *http.Request) {
 	_, err = h.employeeService.InsertEmployee(
 		r.Context(),
 		claims.RestaurantID,
-		name,
+		username,
+		firstName,
+		strPtrOrNil(lastName),
 		repository.EmployeeRole(roleRaw),
 		&pinHash,
-		nil,
+		hireDate,
 		strPtrOrNil(email),
 		strPtrOrNil(phone),
 	)
 	if err != nil {
 		if isUniqueViolation(err) {
 			w.WriteHeader(http.StatusBadRequest)
-			_ = managertmpl.EmployeeFormPage(claims.Name, false, view, "An active employee named \""+name+"\" already exists at this restaurant.").Render(r.Context(), w)
+			_ = managertmpl.EmployeeFormPage(claims.Name, false, view, "An active employee with the username \""+username+"\" already exists at this restaurant.").Render(r.Context(), w)
 			return
 		}
 		if msg := helpers.PgUserMessage(err); msg != "" {
@@ -209,24 +224,36 @@ func (h *EmployeeHandler) Update(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	name := r.FormValue("name")
+	username := strings.TrimSpace(r.FormValue("username"))
+	firstName := strings.TrimSpace(r.FormValue("first_name"))
+	lastName := strings.TrimSpace(r.FormValue("last_name"))
+	hireDateRaw := r.FormValue("hire_date")
 	roleRaw := r.FormValue("role")
 	email := r.FormValue("email")
 	phone := r.FormValue("phone_number")
 	pin := r.FormValue("pin")
-	view := managertmpl.EmployeeView{ID: int32(employeeID), Name: name, Role: roleRaw, Email: email, PhoneNumber: phone}
+	view := managertmpl.EmployeeView{ID: int32(employeeID), Username: username, FirstName: firstName, LastName: lastName, HireDate: hireDateRaw, Role: roleRaw, Email: email, PhoneNumber: phone}
 	if roleRaw != "waiter" && roleRaw != "chef" {
 		w.WriteHeader(http.StatusBadRequest)
 		_ = managertmpl.EmployeeFormPage(claims.Name, true, view, "Managers can only assign waiter or chef roles.").Render(r.Context(), w)
 		return
 	}
-	if name == "" {
+	if username == "" || firstName == "" {
 		w.WriteHeader(http.StatusBadRequest)
-		_ = managertmpl.EmployeeFormPage(claims.Name, true, view, "Name is required.").Render(r.Context(), w)
+		_ = managertmpl.EmployeeFormPage(claims.Name, true, view, "Username and first name are required.").Render(r.Context(), w)
 		return
 	}
 
-	msg := helpers.CheckLengths(helpers.FieldLimit{Label: "Name", Value: name, Max: 255})
+	hireDate, hireErr := helpers.ParseHireDate(hireDateRaw)
+
+	msg := helpers.CheckLengths(
+		helpers.FieldLimit{Label: "Username", Value: username, Max: 255},
+		helpers.FieldLimit{Label: "First name", Value: firstName, Max: 255},
+		helpers.FieldLimit{Label: "Last name", Value: lastName, Max: 255},
+	)
+	if msg == "" && hireErr != nil {
+		msg = hireErr.Error()
+	}
 	if msg == "" {
 		msg = helpers.ValidateContact(email, phone)
 	}
@@ -242,15 +269,18 @@ func (h *EmployeeHandler) Update(w http.ResponseWriter, r *http.Request) {
 	err = h.employeeService.UpdateEmployee(
 		r.Context(),
 		int32(employeeID),
-		name,
+		username,
+		firstName,
+		strPtrOrNil(lastName),
 		repository.EmployeeRole(roleRaw),
+		hireDate,
 		strPtrOrNil(email),
 		strPtrOrNil(phone),
 	)
 	if err != nil {
 		if isUniqueViolation(err) {
 			w.WriteHeader(http.StatusBadRequest)
-			_ = managertmpl.EmployeeFormPage(claims.Name, true, view, "An active employee named \""+name+"\" already exists at this restaurant.").Render(r.Context(), w)
+			_ = managertmpl.EmployeeFormPage(claims.Name, true, view, "An active employee with the username \""+username+"\" already exists at this restaurant.").Render(r.Context(), w)
 			return
 		}
 		if msg := helpers.PgUserMessage(err); msg != "" {

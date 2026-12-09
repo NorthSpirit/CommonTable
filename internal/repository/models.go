@@ -252,7 +252,6 @@ type ChatMessage struct {
 type Employee struct {
 	ID           int32            `json:"id"`
 	RestaurantID int32            `json:"restaurant_id"`
-	Name         string           `json:"name"`
 	Role         EmployeeRole     `json:"role"`
 	PinHash      pgtype.Text      `json:"pin_hash"`
 	HireDate     pgtype.Timestamp `json:"hire_date"`
@@ -260,6 +259,10 @@ type Employee struct {
 	IsActive     bool             `json:"is_active"`
 	Email        pgtype.Text      `json:"email"`
 	PhoneNumber  pgtype.Text      `json:"phone_number"`
+	Username     string           `json:"username"`
+	FirstName    string           `json:"first_name"`
+	LastName     pgtype.Text      `json:"last_name"`
+	Name         string           `json:"name"`
 }
 
 type FoodIngredient struct {

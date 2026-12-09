@@ -165,10 +165,21 @@ func toAllergenAdminView(a repository.Allergen) adminshared.AllergenAdminView {
 
 func toEmployeeView(e repository.Employee) adminshared.EmployeeView {
 	view := adminshared.EmployeeView{
-		ID:       e.ID,
-		Name:     e.Name,
-		Role:     string(e.Role),
-		IsActive: e.IsActive,
+		ID:        e.ID,
+		Name:      e.Name,
+		Username:  e.Username,
+		FirstName: e.FirstName,
+		Role:      string(e.Role),
+		IsActive:  e.IsActive,
+	}
+	if e.LastName.Valid {
+		view.LastName = e.LastName.String
+	}
+	if e.HireDate.Valid {
+		view.HireDate = e.HireDate.Time.Format("2006-01-02")
+	}
+	if e.LastLogin.Valid {
+		view.LastLogin = e.LastLogin.Time.Format("2006-01-02 15:04")
 	}
 	if e.Email.Valid {
 		view.Email = e.Email.String

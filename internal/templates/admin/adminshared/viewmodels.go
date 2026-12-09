@@ -69,7 +69,12 @@ type AllergenAdminView struct {
 type EmployeeView struct {
 	ID          int32
 	Name        string
+	Username    string
+	FirstName   string
+	LastName    string
 	Role        string
+	HireDate    string
+	LastLogin   string
 	Email       string
 	PhoneNumber string
 	IsActive    bool

@@ -73,7 +73,7 @@ func employeeLoginContent(restaurantID int32, restaurantName string, errorMessag
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</h1><p class=\"mt-1 gms-type-lead gms-demo-accent-text\">Staff log in. Enter your name and PIN.</p></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</h1><p class=\"mt-1 gms-type-lead gms-demo-accent-text\">Staff log in. Enter your username and PIN.</p></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -109,7 +109,7 @@ func employeeLoginContent(restaurantID int32, restaurantName string, errorMessag
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\"> <label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Your Name</span> <input type=\"text\" name=\"employee_name\" required autofocus class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">PIN / Password</span> <input type=\"password\" name=\"password\" required class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <button type=\"submit\" class=\"w-full rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium\">Log In</button></form></div></main>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\"> <label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">Username</span> <input type=\"text\" name=\"employee_name\" required autofocus class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <label class=\"block\"><span class=\"mb-1 block gms-type-label gms-demo-accent-text\">PIN / Password</span> <input type=\"password\" name=\"password\" required class=\"w-full rounded-lg border gms-border-medium px-3 py-2 gms-dark-text\"></label> <button type=\"submit\" class=\"w-full rounded-lg border px-4 py-2 gms-type-bold shadow-md gms-btn-submit gms-border-medium\">Log In</button></form></div></main>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

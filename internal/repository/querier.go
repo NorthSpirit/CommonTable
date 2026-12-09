@@ -54,7 +54,7 @@ type Querier interface {
 	GetAllergenByCode(ctx context.Context, code string) (Allergen, error)
 	GetChatMessage(ctx context.Context, id int32) (ChatMessage, error)
 	GetEmployee(ctx context.Context, id int32) (Employee, error)
-	GetEmployeeByRestaurantAndName(ctx context.Context, arg GetEmployeeByRestaurantAndNameParams) (Employee, error)
+	GetEmployeeByRestaurantAndUsername(ctx context.Context, arg GetEmployeeByRestaurantAndUsernameParams) (Employee, error)
 	GetFoodIngredient(ctx context.Context, id int32) (FoodIngredient, error)
 	GetFoodItem(ctx context.Context, id int32) (GetFoodItemRow, error)
 	GetFoodItemForDisplay(ctx context.Context, arg GetFoodItemForDisplayParams) (GetFoodItemForDisplayRow, error)
@@ -154,6 +154,7 @@ type Querier interface {
 	UnlinkRestaurantIngredient(ctx context.Context, arg UnlinkRestaurantIngredientParams) error
 	UpdateAllergen(ctx context.Context, arg UpdateAllergenParams) error
 	UpdateEmployee(ctx context.Context, arg UpdateEmployeeParams) error
+	UpdateEmployeeContact(ctx context.Context, arg UpdateEmployeeContactParams) error
 	UpdateEmployeeLastLogin(ctx context.Context, arg UpdateEmployeeLastLoginParams) error
 	UpdateEmployeePinHash(ctx context.Context, arg UpdateEmployeePinHashParams) error
 	UpdateFoodIngredient(ctx context.Context, arg UpdateFoodIngredientParams) error

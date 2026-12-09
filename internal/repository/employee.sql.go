@@ -24,14 +24,16 @@ func (q *Queries) CountEmployees(ctx context.Context) (int64, error) {
 }
 
 const createEmployee = `-- name: CreateEmployee :one
-INSERT INTO employee (restaurant_id, name, role, pin_hash, hire_date, email, phone_number)
-VALUES ($1, $2, $3, $4, $5, $6, $7)
-RETURNING id, restaurant_id, name, role, pin_hash, hire_date, last_login, is_active, email, phone_number
+INSERT INTO employee (restaurant_id, username, first_name, last_name, role, pin_hash, hire_date, email, phone_number)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+RETURNING id, restaurant_id, role, pin_hash, hire_date, last_login, is_active, email, phone_number, username, first_name, last_name, name
 `
 
 type CreateEmployeeParams struct {
 	RestaurantID int32            `json:"restaurant_id"`
-	Name         string           `json:"name"`
+	Username     string           `json:"username"`
+	FirstName    string           `json:"first_name"`
+	LastName     pgtype.Text      `json:"last_name"`
 	Role         EmployeeRole     `json:"role"`
 	PinHash      pgtype.Text      `json:"pin_hash"`
 	HireDate     pgtype.Timestamp `json:"hire_date"`
@@ -42,7 +44,9 @@ type CreateEmployeeParams struct {
 func (q *Queries) CreateEmployee(ctx context.Context, arg CreateEmployeeParams) (Employee, error) {
 	row := q.db.QueryRow(ctx, createEmployee,
 		arg.RestaurantID,
-		arg.Name,
+		arg.Username,
+		arg.FirstName,
+		arg.LastName,
 		arg.Role,
 		arg.PinHash,
 		arg.HireDate,
@@ -53,7 +57,6 @@ func (q *Queries) CreateEmployee(ctx context.Context, arg CreateEmployeeParams) 
 	err := row.Scan(
 		&i.ID,
 		&i.RestaurantID,
-		&i.Name,
 		&i.Role,
 		&i.PinHash,
 		&i.HireDate,
@@ -61,6 +64,10 @@ func (q *Queries) CreateEmployee(ctx context.Context, arg CreateEmployeeParams) 
 		&i.IsActive,
 		&i.Email,
 		&i.PhoneNumber,
+		&i.Username,
+		&i.FirstName,
+		&i.LastName,
+		&i.Name,
 	)
 	return i, err
 }
@@ -76,7 +83,7 @@ func (q *Queries) DeleteEmployee(ctx context.Context, id int32) error {
 }
 
 const getEmployee = `-- name: GetEmployee :one
-SELECT id, restaurant_id, name, role, pin_hash, hire_date, last_login, is_active, email, phone_number FROM employee
+SELECT id, restaurant_id, role, pin_hash, hire_date, last_login, is_active, email, phone_number, username, first_name, last_name, name FROM employee
 WHERE id = $1
 `
 
@@ -86,7 +93,6 @@ func (q *Queries) GetEmployee(ctx context.Context, id int32) (Employee, error) {
 	err := row.Scan(
 		&i.ID,
 		&i.RestaurantID,
-		&i.Name,
 		&i.Role,
 		&i.PinHash,
 		&i.HireDate,
@@ -94,27 +100,30 @@ func (q *Queries) GetEmployee(ctx context.Context, id int32) (Employee, error) {
 		&i.IsActive,
 		&i.Email,
 		&i.PhoneNumber,
+		&i.Username,
+		&i.FirstName,
+		&i.LastName,
+		&i.Name,
 	)
 	return i, err
 }
 
-const getEmployeeByRestaurantAndName = `-- name: GetEmployeeByRestaurantAndName :one
-SELECT id, restaurant_id, name, role, pin_hash, hire_date, last_login, is_active, email, phone_number FROM employee
-WHERE restaurant_id = $1 AND lower(name) = lower($2::text) AND is_active = true
+const getEmployeeByRestaurantAndUsername = `-- name: GetEmployeeByRestaurantAndUsername :one
+SELECT id, restaurant_id, role, pin_hash, hire_date, last_login, is_active, email, phone_number, username, first_name, last_name, name FROM employee
+WHERE restaurant_id = $1 AND lower(username) = lower($2::text) AND is_active = true
 `
 
-type GetEmployeeByRestaurantAndNameParams struct {
+type GetEmployeeByRestaurantAndUsernameParams struct {
 	RestaurantID int32  `json:"restaurant_id"`
-	Name         string `json:"name"`
+	Username     string `json:"username"`
 }
 
-func (q *Queries) GetEmployeeByRestaurantAndName(ctx context.Context, arg GetEmployeeByRestaurantAndNameParams) (Employee, error) {
-	row := q.db.QueryRow(ctx, getEmployeeByRestaurantAndName, arg.RestaurantID, arg.Name)
+func (q *Queries) GetEmployeeByRestaurantAndUsername(ctx context.Context, arg GetEmployeeByRestaurantAndUsernameParams) (Employee, error) {
+	row := q.db.QueryRow(ctx, getEmployeeByRestaurantAndUsername, arg.RestaurantID, arg.Username)
 	var i Employee
 	err := row.Scan(
 		&i.ID,
 		&i.RestaurantID,
-		&i.Name,
 		&i.Role,
 		&i.PinHash,
 		&i.HireDate,
@@ -122,12 +131,16 @@ func (q *Queries) GetEmployeeByRestaurantAndName(ctx context.Context, arg GetEmp
 		&i.IsActive,
 		&i.Email,
 		&i.PhoneNumber,
+		&i.Username,
+		&i.FirstName,
+		&i.LastName,
+		&i.Name,
 	)
 	return i, err
 }
 
 const listActiveEmployeesByRestaurant = `-- name: ListActiveEmployeesByRestaurant :many
-SELECT id, restaurant_id, name, role, pin_hash, hire_date, last_login, is_active, email, phone_number FROM employee
+SELECT id, restaurant_id, role, pin_hash, hire_date, last_login, is_active, email, phone_number, username, first_name, last_name, name FROM employee
 WHERE restaurant_id = $1 AND is_active = true
 ORDER BY name
 `
@@ -144,7 +157,6 @@ func (q *Queries) ListActiveEmployeesByRestaurant(ctx context.Context, restauran
 		if err := rows.Scan(
 			&i.ID,
 			&i.RestaurantID,
-			&i.Name,
 			&i.Role,
 			&i.PinHash,
 			&i.HireDate,
@@ -152,6 +164,10 @@ func (q *Queries) ListActiveEmployeesByRestaurant(ctx context.Context, restauran
 			&i.IsActive,
 			&i.Email,
 			&i.PhoneNumber,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Name,
 		); err != nil {
 			return nil, err
 		}
@@ -164,7 +180,7 @@ func (q *Queries) ListActiveEmployeesByRestaurant(ctx context.Context, restauran
 }
 
 const listEmployeesByRestaurant = `-- name: ListEmployeesByRestaurant :many
-SELECT id, restaurant_id, name, role, pin_hash, hire_date, last_login, is_active, email, phone_number FROM employee
+SELECT id, restaurant_id, role, pin_hash, hire_date, last_login, is_active, email, phone_number, username, first_name, last_name, name FROM employee
 WHERE restaurant_id = $1
 ORDER BY name
 `
@@ -181,7 +197,6 @@ func (q *Queries) ListEmployeesByRestaurant(ctx context.Context, restaurantID in
 		if err := rows.Scan(
 			&i.ID,
 			&i.RestaurantID,
-			&i.Name,
 			&i.Role,
 			&i.PinHash,
 			&i.HireDate,
@@ -189,6 +204,10 @@ func (q *Queries) ListEmployeesByRestaurant(ctx context.Context, restaurantID in
 			&i.IsActive,
 			&i.Email,
 			&i.PhoneNumber,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Name,
 		); err != nil {
 			return nil, err
 		}
@@ -218,26 +237,49 @@ func (q *Queries) SetEmployeeActive(ctx context.Context, arg SetEmployeeActivePa
 
 const updateEmployee = `-- name: UpdateEmployee :exec
 UPDATE employee
-SET name = $2, role = $3, email = $4, phone_number = $5
+SET username = $2, first_name = $3, last_name = $4, role = $5, hire_date = $6, email = $7, phone_number = $8
 WHERE id = $1
 `
 
 type UpdateEmployeeParams struct {
-	ID          int32        `json:"id"`
-	Name        string       `json:"name"`
-	Role        EmployeeRole `json:"role"`
-	Email       pgtype.Text  `json:"email"`
-	PhoneNumber pgtype.Text  `json:"phone_number"`
+	ID          int32            `json:"id"`
+	Username    string           `json:"username"`
+	FirstName   string           `json:"first_name"`
+	LastName    pgtype.Text      `json:"last_name"`
+	Role        EmployeeRole     `json:"role"`
+	HireDate    pgtype.Timestamp `json:"hire_date"`
+	Email       pgtype.Text      `json:"email"`
+	PhoneNumber pgtype.Text      `json:"phone_number"`
 }
 
 func (q *Queries) UpdateEmployee(ctx context.Context, arg UpdateEmployeeParams) error {
 	_, err := q.db.Exec(ctx, updateEmployee,
 		arg.ID,
-		arg.Name,
+		arg.Username,
+		arg.FirstName,
+		arg.LastName,
 		arg.Role,
+		arg.HireDate,
 		arg.Email,
 		arg.PhoneNumber,
 	)
+	return err
+}
+
+const updateEmployeeContact = `-- name: UpdateEmployeeContact :exec
+UPDATE employee
+SET email = $2, phone_number = $3
+WHERE id = $1
+`
+
+type UpdateEmployeeContactParams struct {
+	ID          int32       `json:"id"`
+	Email       pgtype.Text `json:"email"`
+	PhoneNumber pgtype.Text `json:"phone_number"`
+}
+
+func (q *Queries) UpdateEmployeeContact(ctx context.Context, arg UpdateEmployeeContactParams) error {
+	_, err := q.db.Exec(ctx, updateEmployeeContact, arg.ID, arg.Email, arg.PhoneNumber)
 	return err
 }
 

@@ -50,18 +50,25 @@ func (a *AuthService) VerifyRestaurantPassword(ctx context.Context, name string,
 
 // VerifyEmployeeLogin handles step 2: authenticate the employee within the
 // already-established restaurant.
-func (a *AuthService) VerifyEmployeeLogin(ctx context.Context, restaurantID int32, employeeName string, password string) (repository.Employee, error) {
-	employee, err := a.queries.GetEmployeeByRestaurantAndName(ctx, repository.GetEmployeeByRestaurantAndNameParams{
+func (a *AuthService) VerifyEmployeeLogin(ctx context.Context, restaurantID int32, username string, password string) (repository.Employee, error) {
+	employee, err := a.queries.GetEmployeeByRestaurantAndUsername(ctx, repository.GetEmployeeByRestaurantAndUsernameParams{
 		RestaurantID: restaurantID,
-		Name:         employeeName,
+		Username:     username,
 	})
 	if err != nil {
-		return repository.Employee{}, fmt.Errorf("get employee by restaurant and name: %w", err)
+		return repository.Employee{}, fmt.Errorf("get employee by restaurant and username: %w", err)
 	}
 
 	if !employee.PinHash.Valid || !helpers.CheckPasswordHash(password, employee.PinHash.String) {
 		return repository.Employee{}, ErrInvalidCredentials
 	}
+
+	// Remembers when the employee last logged in, a failure here is not worth blocking the login
+	loggedInAt := time.Now()
+	_ = a.queries.UpdateEmployeeLastLogin(ctx, repository.UpdateEmployeeLastLoginParams{
+		ID:        employee.ID,
+		LastLogin: helpers.TimestampFromTimePtr(&loggedInAt),
+	})
 
 	return employee, nil
 }
